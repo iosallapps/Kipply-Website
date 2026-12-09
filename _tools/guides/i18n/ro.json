@@ -1,0 +1,81 @@
+{
+ "ui": {
+  "skip": "Treci la conținut",
+  "updated": "Actualizat",
+  "date": "9 decembrie 2026",
+  "cta_h2": "Recapătă-ți <em>spațiul.</em>",
+  "cta_lede": "Kipply este o aplicație de curățare pentru iPhone și iPad. Se descarcă gratuit, iar pozele tale sunt verificate pe dispozitiv.",
+  "download": "Descarcă din App Store",
+  "more_guides": "Mai multe ghiduri",
+  "read_guide": "Citește ghidul",
+  "crumb_guides": "Ghiduri",
+  "crumb_aria": "Traseu de navigare",
+  "langs_label": "Disponibil și în",
+  "langs_aria": "Limbi",
+  "og_alt": "Aplicația de curățare Kipply pe un iPhone."
+ },
+ "chrome": {},
+ "home_section": {
+  "eyebrow": "Ghiduri",
+  "h2": "Memorie plină? <em>Începe de aici.</em>",
+  "lede": "Ajutor pas cu pas pentru cele mai frecvente probleme de aglomerare de pe iPhone, cu soluția gratuită integrată pe primul loc.",
+  "all": "Toate ghidurile"
+ },
+ "index": {
+  "title": "Ghiduri de curățare iPhone: spațiu, poze, contacte",
+  "desc": "Ghiduri pas cu pas pentru a elibera spațiu pe iPhone: șterge pozele duplicate, comprimă videoclipuri, unește contacte, ascunde poze și oprește Live Photo.",
+  "h1": "Ghiduri de curățare pentru iPhone",
+  "lede": "Răspunsuri simple, pas cu pas, la problemele de spațiu și de aglomerare pe care oamenii le caută cel mai des. Fiecare ghid începe cu ce poate face deja iOS gratuit, apoi arată varianta mai rapidă cu Kipply, atunci când există una."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "memorie-plina-iphone",
+   "title": "Memoria iPhone-ului e plină: ce poți face, pas cu pas",
+   "desc": "Ai memoria plină pe iPhone? Vezi ce sunt Datele de sistem, de ce spațiul iCloud nu ajută și cum recuperezi spațiu, chiar și după o actualizare.",
+   "h1": "Memoria iPhone-ului e plină: ce poți face",
+   "card": "Ce umple un iPhone, ce sunt Datele de sistem și de ce mai mult spațiu iCloud nu eliberează telefonul."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "stergere-poze-duplicate-iphone",
+   "title": "Cum ștergi pozele duplicate de pe iPhone, pas cu pas",
+   "desc": "Folosește albumul gratuit Duplicate din Poze ca să comasezi copiile exacte, apoi curăță pozele similare, neclare și capturile vechi rămase.",
+   "h1": "Cum ștergi pozele duplicate de pe iPhone",
+   "card": "Albumul gratuit Duplicate din Poze și ce faci cu pozele aproape identice pe care nu le prinde."
+  },
+  "free-up-space-iphone": {
+   "slug": "eliberare-spatiu-iphone",
+   "title": "Cum eliberezi spațiu pe iPhone (și pentru actualizare)",
+   "desc": "Eliberează spațiu pe iPhone în ordine practică: poze și videoclipuri, apoi mesaje, aplicații și descărcări, plus ce faci când o actualizare nu încape.",
+   "h1": "Cum eliberezi spațiu pe iPhone",
+   "card": "O ordine practică de acțiune, plus ce faci când o actualizare iOS are nevoie de mai mult loc."
+  },
+  "compress-video-iphone": {
+   "slug": "comprimare-video-iphone",
+   "title": "Comprimare video pe iPhone (și pentru e-mail)",
+   "desc": "Micșorare video pe iPhone fără să pierzi momentul: taie-l, filmează mai mic data viitoare, comprimă-l și trimite fișiere mari prin e-mail cu Mail Drop.",
+   "h1": "Comprimare video pe iPhone",
+   "card": "Micșorează clipurile mari pe care vrei să le păstrezi și trimite videoclipuri mari prin e-mail fără eroare de dimensiune."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "contacte-duplicate-iphone",
+   "title": "Contacte duplicate iPhone: cum le comasezi",
+   "desc": "Comasează contactele duplicate de pe iPhone cu opțiunea integrată și află ce faci când nu apare sau nu prinde fișe cu nume diferite.",
+   "h1": "Contacte duplicate pe iPhone: cum le comasezi",
+   "card": "Comasarea integrată din Contacte și motivul pentru care unele duplicate nu apar niciodată acolo."
+  },
+  "hide-photos-iphone": {
+   "slug": "ascundere-poze-iphone",
+   "title": "Cum ascunzi poze pe iPhone: albumul Ascunse sau seif",
+   "desc": "Ascunde poze pe iPhone cu albumul Ascunse și Face ID, ce nu protejează acesta și când are sens un seif separat, cu propriul cod PIN.",
+   "h1": "Cum ascunzi poze pe iPhone",
+   "card": "Albumul Ascunse, cum e blocat și când un seif separat, cu propriul cod PIN, se potrivește mai bine."
+  },
+  "live-photo-to-still": {
+   "slug": "dezactivare-live-photo-iphone",
+   "title": "Dezactivare Live Photo pe iPhone: fă-o poză simplă",
+   "desc": "Transformă un Live Photo într-o poză obișnuită pe iPhone, află de ce dezactivarea lui Live nu eliberează spațiu și cum convertești multe odată.",
+   "h1": "Cum transformi un Live Photo într-o poză statică",
+   "card": "Dezactivează Live pentru o poză sau convertește multe odată, ca să primești spațiul înapoi."
+  }
+ }
+}

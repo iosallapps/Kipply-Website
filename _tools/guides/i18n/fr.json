@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Aller au contenu",
+  "updated": "Mis à jour",
+  "date": "9 décembre 2026",
+  "cta_h2": "Retrouvez votre <em>espace.</em>",
+  "cta_lede": "Kipply est une app de nettoyage pour iPhone et iPad. Téléchargement gratuit, et vos photos sont analysées sur votre appareil.",
+  "download": "Télécharger dans l’App Store",
+  "more_guides": "Autres guides",
+  "read_guide": "Lire le guide",
+  "crumb_guides": "Guides",
+  "crumb_aria": "Fil d’Ariane",
+  "langs_label": "Aussi disponible en",
+  "langs_aria": "Langues",
+  "og_alt": "L’app de nettoyage Kipply sur un iPhone."
+ },
+ "chrome": {
+  "Features": "Fonctions",
+  "Privacy": "Confidentialité",
+  "FAQ": "FAQ",
+  "Guides": "Guides",
+  "Support": "Assistance",
+  "Download": "Télécharger",
+  "Kipply home": "Accueil Kipply",
+  "Primary": "Principale",
+  "Open menu": "Ouvrir le menu",
+  "Close menu": "Fermer le menu",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "App de nettoyage pour iPhone et iPad : photos en double, grosses vidéos et fouillis, nettoyés directement sur votre appareil.",
+  "Legal": "Mentions légales",
+  "Privacy Policy": "Politique de confidentialité",
+  "Terms of Service": "Conditions d’utilisation",
+  "Help Center": "Centre d’aide",
+  "More apps by Visto Apps": "Autres apps de Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, la marque de Darius Cirjan",
+  "Made by": "Créé par"
+ },
+ "index": {
+  "title": "Guides de nettoyage iPhone : stockage, photos, contacts",
+  "desc": "Des guides pas à pas pour libérer de l’espace sur iPhone : doublons de photos, compresser des vidéos, fusionner les contacts, masquer des photos.",
+  "h1": "Guides de nettoyage pour iPhone",
+  "lede": "Des réponses simples, pas à pas, aux problèmes de stockage et de désordre les plus recherchés. Chaque guide commence par ce que iOS sait déjà faire gratuitement, puis montre le moyen plus rapide avec Kipply quand il y en a un."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "stockage-iphone-plein",
+   "title": "Stockage iPhone plein : que faire, étape par étape",
+   "desc": "Stockage iPhone plein, ou saturé ? Découvrez ce que sont les Données système, pourquoi plus d’iCloud ne suffit pas et comment récupérer de la place.",
+   "h1": "Stockage iPhone plein : que faire",
+   "card": "Ce qui remplit un iPhone, ce que sont les Données système et pourquoi plus de stockage iCloud ne libère pas le téléphone."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "supprimer-doublons-photos-iphone",
+   "title": "Supprimer les doublons de photos sur iPhone",
+   "desc": "Supprimer les doublons de photos sur iPhone avec l’album gratuit Doublons de Photos, puis nettoyer les photos similaires, floues et les vieilles captures.",
+   "h1": "Comment supprimer les doublons de photos sur iPhone",
+   "card": "L’album gratuit Doublons de Photos, et que faire des quasi-copies qu’il ne repère pas."
+  },
+  "free-up-space-iphone": {
+   "slug": "liberer-espace-iphone",
+   "title": "Libérer de l’espace sur iPhone (et pour une mise à jour)",
+   "desc": "Un ordre pratique pour libérer de l’espace sur iPhone ou du stockage : photos et vidéos d’abord, puis messages, apps et téléchargements, même avec iCloud.",
+   "h1": "Comment libérer de l’espace sur iPhone",
+   "card": "Un ordre d’attaque pratique, et que faire quand une mise à jour d’iOS demande plus de place."
+  },
+  "compress-video-iphone": {
+   "slug": "compresser-video-iphone",
+   "title": "Compresser une vidéo sur iPhone (et l’envoyer par mail)",
+   "desc": "Compresser une vidéo sur iPhone sans perdre l’essentiel : couper, filmer plus léger, réduire la taille de la vidéo, et l’envoyer par mail avec Mail Drop.",
+   "h1": "Comment compresser une vidéo sur iPhone",
+   "card": "Réduisez les gros clips que vous gardez, et envoyez de grosses vidéos par mail sans erreur de taille."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "fusionner-contacts-iphone",
+   "title": "Fusionner les contacts sur iPhone (doublons absents ?)",
+   "desc": "Fusionner les contacts en double sur iPhone avec l’option Doublons intégrée, et que faire quand elle n’apparaît pas ou rate des fiches de noms différents.",
+   "h1": "Comment fusionner les contacts sur iPhone",
+   "card": "La fusion intégrée de Contacts, et pourquoi certains doublons n’y apparaissent jamais."
+  },
+  "hide-photos-iphone": {
+   "slug": "masquer-photos-iphone",
+   "title": "Masquer des photos sur iPhone (album Masquées ou coffre)",
+   "desc": "Masquer des photos sur iPhone avec l’album Masquées et Face ID, ce qu’il ne protège pas, et quand un coffre séparé avec son propre code PIN est utile.",
+   "h1": "Comment masquer des photos sur iPhone",
+   "card": "L’album Masquées, son verrouillage, et quand un coffre séparé avec son propre code PIN convient mieux."
+  },
+  "live-photo-to-still": {
+   "slug": "transformer-live-photo-en-photo",
+   "title": "Transformer une Live Photo en photo normale",
+   "desc": "Transformer une Live Photo en photo sur iPhone, pourquoi désactiver Live n’économise pas de place, et comment convertir plusieurs Live Photos d’un coup.",
+   "h1": "Comment transformer une Live Photo en photo",
+   "card": "Désactivez Live pour une photo, ou convertissez-en plusieurs d’un coup pour vraiment récupérer la place."
+  }
+ }
+}

@@ -266,6 +266,11 @@ h1 em, h2 em {
 .legal-page .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--text-3); }
 .legal-page .crumbs a { color: var(--text-2); text-decoration: none; }
 .legal-page .crumbs a:hover { color: var(--text); text-decoration: underline; }
+.legal-page .guide-langs { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin: -4px 0 18px; font-size: 14px; color: var(--text-3); }
+.legal-page .guide-langs ul { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; }
+.legal-page .guide-langs li { margin: 0; }
+.legal-page .guide-langs a { color: var(--text-2); text-decoration: underline; text-decoration-color: var(--glass-line); text-underline-offset: 3px; }
+.legal-page .guide-langs a:hover { color: var(--text); }
 .legal-page .guide-answer { margin: 22px 0 8px; padding: 18px 22px; border-radius: 20px; font-size: 17px; line-height: 1.6; color: var(--text); background: color-mix(in srgb, var(--c1) 12%, rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c1) 38%, var(--glass-line)); }
 .legal-page ol.guide-steps { counter-reset: step; display: grid; gap: 10px; margin: 18px 0 22px; padding: 0; list-style: none; }
 .legal-page .guide-steps > li { counter-increment: step; position: relative; margin: 0; padding: 14px 18px 14px 58px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }

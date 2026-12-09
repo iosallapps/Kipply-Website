@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Zum Inhalt springen",
+  "updated": "Aktualisiert",
+  "date": "9. Dezember 2026",
+  "cta_h2": "Hol dir deinen <em>Platz zurück.</em>",
+  "cta_lede": "Kipply ist ein Phone Cleaner für iPhone und iPad. Kostenlos laden, und deine Fotos werden auf deinem Gerät geprüft.",
+  "download": "Laden im App Store",
+  "more_guides": "Weitere Anleitungen",
+  "read_guide": "Anleitung lesen",
+  "crumb_guides": "Anleitungen",
+  "crumb_aria": "Brotkrumennavigation",
+  "langs_label": "Auch in",
+  "langs_aria": "Sprachen",
+  "og_alt": "Die Phone-Cleaner-App Kipply auf einem iPhone."
+ },
+ "chrome": {
+  "Features": "Funktionen",
+  "Privacy": "Datenschutz",
+  "FAQ": "FAQ",
+  "Guides": "Anleitungen",
+  "Support": "Support",
+  "Download": "Laden",
+  "Kipply home": "Kipply Startseite",
+  "Primary": "Hauptnavigation",
+  "Open menu": "Menü öffnen",
+  "Close menu": "Menü schließen",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "Phone Cleaner für iPhone und iPad: doppelte Fotos, große Videos und Datenmüll, direkt auf deinem Gerät aufgeräumt.",
+  "Legal": "Rechtliches",
+  "Privacy Policy": "Datenschutzerklärung",
+  "Terms of Service": "Nutzungsbedingungen",
+  "Help Center": "Hilfecenter",
+  "More apps by Visto Apps": "Weitere Apps von Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, die Marke von Darius Cirjan",
+  "Made by": "Entwickelt von"
+ },
+ "index": {
+  "title": "iPhone aufräumen: Anleitungen zu Speicher und Fotos",
+  "desc": "Anleitungen für mehr iPhone-Speicher: doppelte Fotos löschen, Videos komprimieren, Kontakte zusammenführen, Fotos ausblenden, Live Photos umwandeln.",
+  "h1": "Anleitungen zum Aufräumen deines iPhones",
+  "lede": "Einfache Antworten in Schritten auf die Speicher- und Datenmüll-Probleme, nach denen die meisten suchen. Jede Anleitung beginnt mit dem, was iOS schon kostenlos kann, und zeigt dann den schnelleren Weg mit Kipply, falls es einen gibt."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "iphone-speicher-voll",
+   "title": "iPhone-Speicher voll: Was tun? Schritt für Schritt",
+   "desc": "Warum dein iPhone Speicher voll meldet, was Systemdaten sind, warum mehr iCloud-Speicher nicht hilft und wie du Platz zurückholst, auch nach einem Update.",
+   "h1": "iPhone-Speicher voll: Was tun?",
+   "card": "Was ein iPhone füllt, was Systemdaten sind und warum mehr iCloud-Speicher das Gerät nicht entlastet."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "doppelte-fotos-iphone-loeschen",
+   "title": "Doppelte Fotos auf dem iPhone löschen: so geht es",
+   "desc": "Doppelte Fotos finden und zusammenführen mit dem Album Duplikate in Fotos (iOS 26), dann ähnliche Bilder, unscharfe Fotos und alte Screenshots löschen.",
+   "h1": "Doppelte Fotos auf dem iPhone löschen",
+   "card": "Das kostenlose Album Duplikate in Fotos und was du gegen ähnliche Bilder tust, die es nicht erkennt."
+  },
+  "free-up-space-iphone": {
+   "slug": "iphone-speicher-freigeben",
+   "title": "iPhone-Speicher freigeben (auch für ein Update)",
+   "desc": "Speicherplatz freigeben auf dem iPhone: erst Fotos und Videos, dann Nachrichten, Apps und Downloads, dazu Tipps für den Fall, dass ein Update nicht passt.",
+   "h1": "iPhone-Speicher freigeben",
+   "card": "Eine praktische Reihenfolge, dazu was du tust, wenn ein iOS-Update mehr Platz braucht."
+  },
+  "compress-video-iphone": {
+   "slug": "video-komprimieren-iphone",
+   "title": "Video auf dem iPhone komprimieren (auch für E-Mail)",
+   "desc": "iPhone-Video verkleinern, ohne den Moment zu verlieren: kürzen, nachträglich komprimieren, kleiner aufnehmen und große Dateien per Mail Drop senden.",
+   "h1": "Video auf dem iPhone komprimieren",
+   "card": "Große Clips verkleinern, die du behalten willst, und große Videos per E-Mail ohne Größenfehler senden."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "doppelte-kontakte-iphone-zusammenfuehren",
+   "title": "Doppelte Kontakte auf dem iPhone zusammenführen",
+   "desc": "Doppelte Kontakte auf dem iPhone zusammenführen, und was du tust, wenn die Option fehlt oder Karten mit verschiedenen Namen nicht erkannt werden.",
+   "h1": "Doppelte Kontakte auf dem iPhone zusammenführen",
+   "card": "Das integrierte Zusammenführen in Kontakte und warum manche Duplikate dort nie auftauchen."
+  },
+  "hide-photos-iphone": {
+   "slug": "fotos-ausblenden-iphone",
+   "title": "Fotos auf dem iPhone ausblenden: Album oder Tresor?",
+   "desc": "Fotos auf dem iPhone ausblenden mit dem Album Ausgeblendet und Face ID, wovor es nicht schützt und wann ein Tresor mit eigenem Code sinnvoll ist.",
+   "h1": "Fotos auf dem iPhone ausblenden",
+   "card": "Das Album Ausgeblendet, wie es gesperrt ist und wann ein eigener Tresor mit separatem Code besser passt."
+  },
+  "live-photo-to-still": {
+   "slug": "live-foto-in-normales-foto-umwandeln",
+   "title": "Live Foto in normales Foto umwandeln (iPhone)",
+   "desc": "Ein Live Foto in ein normales Foto umwandeln, warum das Ausschalten von Live keinen Speicher spart und wie du viele Live Photos auf einmal konvertierst.",
+   "h1": "Live Foto in normales Foto umwandeln",
+   "card": "Live bei einem Foto ausschalten oder viele auf einmal konvertieren, um den Platz wirklich zurückzuholen."
+  }
+ }
+}

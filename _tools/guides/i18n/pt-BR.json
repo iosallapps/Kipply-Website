@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Ir para o conteúdo",
+  "updated": "Atualizado",
+  "date": "9 de dezembro de 2026",
+  "cta_h2": "Recupere seu <em>espaço.</em>",
+  "cta_lede": "O Kipply é um app de limpeza para iPhone e iPad. Download grátis, e suas fotos são analisadas no seu aparelho.",
+  "download": "Baixar na App Store",
+  "more_guides": "Mais guias",
+  "read_guide": "Ler o guia",
+  "crumb_guides": "Guias",
+  "crumb_aria": "Trilha de navegação",
+  "langs_label": "Também em",
+  "langs_aria": "Idiomas",
+  "og_alt": "O app de limpeza Kipply em um iPhone."
+ },
+ "chrome": {
+  "Features": "Recursos",
+  "Privacy": "Privacidade",
+  "FAQ": "Perguntas frequentes",
+  "Guides": "Guias",
+  "Support": "Suporte",
+  "Download": "Baixar",
+  "Kipply home": "Página inicial do Kipply",
+  "Primary": "Principal",
+  "Open menu": "Abrir menu",
+  "Close menu": "Fechar menu",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "App de limpeza para iPhone e iPad: fotos duplicadas, vídeos grandes e bagunça, limpos no seu aparelho.",
+  "Legal": "Legal",
+  "Privacy Policy": "Política de Privacidade",
+  "Terms of Service": "Termos de Uso",
+  "Help Center": "Central de Ajuda",
+  "More apps by Visto Apps": "Mais apps da Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, a marca de Darius Cirjan",
+  "Made by": "Feito por"
+ },
+ "index": {
+  "title": "Guias de limpeza do iPhone: espaço, fotos, contatos",
+  "desc": "Guias passo a passo para liberar espaço no iPhone: apagar fotos duplicadas, comprimir vídeos, juntar contatos, ocultar fotos e tirar o Live das fotos.",
+  "h1": "Guias de limpeza do iPhone",
+  "lede": "Respostas simples, passo a passo, para os problemas de espaço e bagunça que as pessoas mais pesquisam. Cada guia começa pelo que o iOS já faz de graça e depois mostra o jeito mais rápido com o Kipply, quando existe."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "armazenamento-iphone-cheio",
+   "title": "Armazenamento do iPhone cheio? O que fazer, passo a passo",
+   "desc": "Armazenamento do iPhone cheio mesmo com iCloud? Veja o que são os Dados do Sistema, por que mais iCloud não resolve e como recuperar espaço.",
+   "h1": "Armazenamento do iPhone cheio: o que fazer",
+   "card": "O que enche um iPhone, o que são os Dados do Sistema e por que mais espaço no iCloud não libera o aparelho."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "apagar-fotos-duplicadas-iphone",
+   "title": "Como apagar fotos duplicadas no iPhone",
+   "desc": "Apague fotos duplicadas no iPhone com a coleção gratuita Duplicatas do app Fotos e depois limpe fotos parecidas, desfocadas e capturas de tela antigas.",
+   "h1": "Como apagar fotos duplicadas no iPhone",
+   "card": "A coleção gratuita Duplicatas do app Fotos e o que fazer com as cópias quase iguais que ela não pega."
+  },
+  "free-up-space-iphone": {
+   "slug": "liberar-espaco-iphone",
+   "title": "Como liberar espaço no iPhone (e para atualizar)",
+   "desc": "Como liberar espaço no iPhone em ordem prática: fotos e vídeos primeiro, depois mensagens, apps e downloads, e o que fazer se uma atualização não cabe.",
+   "h1": "Como liberar espaço no iPhone",
+   "card": "Uma ordem prática de ataque e o que fazer quando uma atualização do iOS precisa de mais espaço."
+  },
+  "compress-video-iphone": {
+   "slug": "comprimir-video-iphone",
+   "title": "Como comprimir vídeo no iPhone (e enviar por email)",
+   "desc": "Comprima vídeo no iPhone sem perder o momento: corte, grave menor da próxima vez, recodifique e envie vídeos grandes por email com o Mail Drop.",
+   "h1": "Como comprimir vídeo no iPhone",
+   "card": "Reduza clipes grandes que você quer guardar e envie vídeos grandes por email sem erro de tamanho."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "contatos-duplicados-iphone",
+   "title": "Contatos duplicados no iPhone: como mesclar",
+   "desc": "Contatos duplicados no iPhone: como mesclar com a opção Ver Duplicatas e o que fazer quando ela não aparece ou ignora cartões com nomes diferentes.",
+   "h1": "Contatos duplicados no iPhone: como mesclar",
+   "card": "A combinação embutida no app Contatos e por que algumas duplicatas nunca aparecem ali."
+  },
+  "hide-photos-iphone": {
+   "slug": "ocultar-fotos-iphone",
+   "title": "Como ocultar fotos no iPhone (álbum Ocultos ou cofre)",
+   "desc": "Oculte fotos no iPhone com o álbum Ocultos e Face ID, o que ele não protege e quando vale usar um cofre com PIN próprio. Esconder fotos com senha.",
+   "h1": "Como ocultar fotos no iPhone",
+   "card": "O álbum Ocultos, como ele é protegido e quando um cofre separado com PIN próprio serve melhor."
+  },
+  "live-photo-to-still": {
+   "slug": "transformar-live-photo-em-foto",
+   "title": "Como transformar Live Photo em foto normal",
+   "desc": "Como transformar Live Photo em foto normal no iPhone, por que desativar o Live não economiza espaço e como converter várias de uma vez.",
+   "h1": "Como transformar Live Photo em foto normal",
+   "card": "Desative o Live em uma foto ou converta várias de uma vez para ter o espaço de volta de verdade."
+  }
+ }
+}

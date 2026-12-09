@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Ga naar de inhoud",
+  "updated": "Bijgewerkt",
+  "date": "9 december 2026",
+  "cta_h2": "Krijg je <em>ruimte terug.</em>",
+  "cta_lede": "Kipply is een opruimapp voor iPhone en iPad. Gratis te downloaden, en je foto's worden op je toestel gecontroleerd.",
+  "download": "Download in de App Store",
+  "more_guides": "Meer gidsen",
+  "read_guide": "Lees de gids",
+  "crumb_guides": "Gidsen",
+  "crumb_aria": "Kruimelpad",
+  "langs_label": "Ook in",
+  "langs_aria": "Talen",
+  "og_alt": "De opruimapp Kipply op een iPhone."
+ },
+ "chrome": {
+  "Features": "Functies",
+  "Privacy": "Privacy",
+  "FAQ": "FAQ",
+  "Guides": "Gidsen",
+  "Support": "Support",
+  "Download": "Download",
+  "Kipply home": "Kipply startpagina",
+  "Primary": "Hoofdnavigatie",
+  "Open menu": "Menu openen",
+  "Close menu": "Menu sluiten",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "Opruimapp voor iPhone en iPad: dubbele foto's, grote video's en rommel, opgeruimd op je toestel.",
+  "Legal": "Juridisch",
+  "Privacy Policy": "Privacybeleid",
+  "Terms of Service": "Gebruiksvoorwaarden",
+  "Help Center": "Helpcentrum",
+  "More apps by Visto Apps": "Meer apps van Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, het merk van Darius Cirjan",
+  "Made by": "Gemaakt door"
+ },
+ "index": {
+  "title": "iPhone opruimen: gidsen over opslag en foto's",
+  "desc": "Stap voor stap iPhone-opslag vrijmaken: dubbele foto's verwijderen, video's comprimeren, contacten samenvoegen, foto's verbergen, Live Photos omzetten.",
+  "h1": "Gidsen om je iPhone op te ruimen",
+  "lede": "Heldere antwoorden in stappen op de opslag- en rommelproblemen waar mensen het vaakst naar zoeken. Elke gids begint met wat iOS al gratis kan en laat daarna de snellere manier met Kipply zien, als die er is."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "iphone-opslag-vol",
+   "title": "iPhone-opslag vol: wat te doen? Stap voor stap",
+   "desc": "Waarom je iPhone zegt dat de opslag vol is, wat Systeemgegevens zijn, waarom meer iCloud-ruimte niet helpt en hoe je ruimte terugwint, ook na een update.",
+   "h1": "iPhone-opslag vol: wat te doen?",
+   "card": "Wat een iPhone vult, wat Systeemgegevens zijn en waarom meer iCloud-ruimte het toestel niet leegmaakt."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "dubbele-fotos-verwijderen-iphone",
+   "title": "Dubbele foto's verwijderen op je iPhone: zo doe je dat",
+   "desc": "Voeg exacte kopieën samen met het album Dubbele onderdelen in Foto's en ruim daarna vergelijkbare opnamen, wazige foto's en oude schermafbeeldingen op.",
+   "h1": "Dubbele foto's verwijderen op de iPhone",
+   "card": "Het gratis album Dubbele onderdelen in Foto's en wat je doet met bijna-kopieën die het niet vindt."
+  },
+  "free-up-space-iphone": {
+   "slug": "ruimte-vrijmaken-iphone",
+   "title": "Ruimte vrijmaken op je iPhone (ook voor een update)",
+   "desc": "Zo maak je ruimte vrij op je iPhone: eerst foto's en video's, dan berichten, apps en downloads, plus wat je doet als een update niet past.",
+   "h1": "Ruimte vrijmaken op je iPhone",
+   "card": "Een praktische volgorde van aanpak, plus wat je doet als een iOS-update meer ruimte nodig heeft."
+  },
+  "compress-video-iphone": {
+   "slug": "video-verkleinen-iphone",
+   "title": "Video verkleinen op je iPhone (ook voor mail)",
+   "desc": "Video verkleinen op de iPhone zonder het moment te verliezen: inkorten, kleiner opnemen, comprimeren en grote bestanden mailen met Mail Drop.",
+   "h1": "Een video verkleinen op de iPhone",
+   "card": "Verklein grote clips die je wilt bewaren en verstuur grote video's per mail zonder foutmelding over de grootte."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "dubbele-contacten-iphone",
+   "title": "Dubbele contacten op je iPhone samenvoegen of verwijderen",
+   "desc": "Dubbele contacten op de iPhone samenvoegen met de ingebouwde optie, en wat je doet als die niet verschijnt of kaarten met verschillende namen mist.",
+   "h1": "Dubbele contacten samenvoegen op de iPhone",
+   "card": "Het ingebouwde samenvoegen in Contacten en waarom sommige dubbele contacten daar nooit verschijnen."
+  },
+  "hide-photos-iphone": {
+   "slug": "fotos-verbergen-iphone",
+   "title": "Foto's verbergen op je iPhone: album of kluis?",
+   "desc": "Foto's verbergen op de iPhone met het album Verborgen en Face ID, waartegen dat niet beschermt en wanneer een aparte kluis met eigen code verstandig is.",
+   "h1": "Foto's verbergen op de iPhone",
+   "card": "Het album Verborgen, hoe het is vergrendeld en wanneer een aparte kluis met eigen code beter past."
+  },
+  "live-photo-to-still": {
+   "slug": "live-photo-uitzetten-iphone",
+   "title": "Live Photo uitzetten op je iPhone en omzetten naar foto",
+   "desc": "Live Photo uitzetten op de iPhone en omzetten naar een gewone foto, waarom dat geen ruimte bespaart en hoe je veel Live Photos tegelijk converteert.",
+   "h1": "Live Photo uitzetten en omzetten naar een foto",
+   "card": "Zet Live uit voor een foto, of converteer er veel tegelijk om de ruimte echt terug te krijgen."
+  }
+ }
+}

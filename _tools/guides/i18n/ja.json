@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "本文へスキップ",
+  "updated": "更新日",
+  "date": "2026年12月9日",
+  "cta_h2": "空き容量を、<em>取り戻そう。</em>",
+  "cta_lede": "Kipplyは、iPhoneとiPad向けのスマホクリーナーです。ダウンロードは無料で、写真のチェックはお使いのデバイス上で行われます。",
+  "download": "App Storeからダウンロード",
+  "more_guides": "ほかのガイド",
+  "read_guide": "ガイドを読む",
+  "crumb_guides": "ガイド",
+  "crumb_aria": "パンくずリスト",
+  "langs_label": "ほかの言語",
+  "langs_aria": "言語",
+  "og_alt": "iPhoneで動作するスマホクリーナーアプリ、Kipply。"
+ },
+ "chrome": {
+  "Features": "機能",
+  "Privacy": "プライバシー",
+  "FAQ": "FAQ",
+  "Guides": "ガイド",
+  "Support": "サポート",
+  "Download": "ダウンロード",
+  "Kipply home": "Kipplyホーム",
+  "Primary": "メインメニュー",
+  "Open menu": "メニューを開く",
+  "Close menu": "メニューを閉じる",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "iPhoneとiPad向けのスマホクリーナー。重複写真、大きな動画、不要なデータを、お使いのデバイス上で整理します。",
+  "Legal": "法的情報",
+  "Privacy Policy": "プライバシーポリシー",
+  "Terms of Service": "利用規約",
+  "Help Center": "ヘルプセンター",
+  "More apps by Visto Apps": "Visto Appsのその他のアプリ",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps（Darius Cirjanのブランド）",
+  "Made by": "開発元"
+ },
+ "index": {
+  "title": "iPhone整理ガイド：容量・写真・連絡先",
+  "desc": "iPhoneの容量を空ける手順をやさしく解説。重複写真の削除、動画の圧縮、連絡先の統合、写真を隠す方法、Live Photosを静止画にする方法まで。",
+  "h1": "iPhone整理ガイド",
+  "lede": "容量不足やデータの散らかりといった、よく検索される悩みに、手順を追って答えます。各ガイドは、まずiOSが無料でできることを説明し、ある場合は、Kipplyでもっと早く済ませる方法を紹介します。"
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "iphone-storage-full",
+   "title": "iPhoneストレージがいっぱいのときの対処法",
+   "desc": "iPhoneのストレージがいっぱい（容量いっぱい）になる理由、システムデータの正体、iCloudを増やしても解決しない理由、アップデート後も使える対処法を紹介します。",
+   "h1": "iPhoneのストレージがいっぱいになったら：対処法",
+   "card": "iPhoneの容量を使うもの、システムデータの正体、iCloudを増やしても本体が空かない理由。"
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "delete-duplicate-photos-iphone",
+   "title": "iPhoneの重複写真を削除する方法",
+   "desc": "写真アプリの無料の「重複項目」で同じ写真を結合し、残った似た写真、ブレた写真、古いスクリーンショットを整理する方法を紹介します。",
+   "h1": "iPhoneの重複写真を削除する方法",
+   "card": "写真アプリの無料の「重複項目」と、それでは見つからない似た写真の対処法。"
+  },
+  "free-up-space-iphone": {
+   "slug": "free-up-space-iphone",
+   "title": "iPhoneの容量を空ける方法（アップデート前にも）",
+   "desc": "iPhoneの容量を空ける、実用的な順番を紹介します。写真とビデオから始め、メッセージ、アプリ、ダウンロードの順に進み、アップデートの容量が足りないときの対処も解説します。",
+   "h1": "iPhoneの容量を空ける方法",
+   "card": "効果の大きい順の進め方と、iOSのアップデートに容量が足りないときの対処。"
+  },
+  "compress-video-iphone": {
+   "slug": "compress-video-iphone",
+   "title": "iPhoneの動画を圧縮する方法（メール送信にも）",
+   "desc": "iPhoneの動画を圧縮して容量を小さくする方法です。トリミング、次回からの設定変更、圧縮、メールで大きな動画を送るMail Dropまでを紹介します。",
+   "h1": "iPhoneの動画を圧縮する方法",
+   "card": "残したい大きな動画を小さくして、大容量の動画をサイズエラーなしでメール送信する方法。"
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "merge-duplicate-contacts-iphone",
+   "title": "iPhoneの連絡先の重複を統合する方法",
+   "desc": "標準の「重複項目を表示」でiPhoneの連絡先の重複を統合する方法と、表示されないときや、名前が違うカードを統合できないときの対処を解説します。",
+   "h1": "iPhoneの連絡先の重複を統合する方法",
+   "card": "連絡先アプリの標準の統合機能と、一部の重複がそこに表示されない理由。"
+  },
+  "hide-photos-iphone": {
+   "slug": "hide-photos-iphone",
+   "title": "iPhoneの写真を隠す方法（非表示と保管庫）",
+   "desc": "iPhoneの写真を「非表示」アルバムとFace IDで隠して写真をロックする方法、守れないもの、独自のPINを持つ別の保管庫が向いている場面を解説します。",
+   "h1": "iPhoneの写真を隠す方法",
+   "card": "「非表示」アルバムのロックのしくみと、独自のPINを持つ保管庫のほうが向いている場面。"
+  },
+  "live-photo-to-still": {
+   "slug": "live-photo-to-still",
+   "title": "ライブフォトを普通の写真にする方法",
+   "desc": "iPhoneのライブフォトを普通の写真にする方法と、Liveをオフにしても容量が減らない理由、たくさんのLive Photosを一括で静止画にして空きを作る方法を紹介します。",
+   "h1": "ライブフォトを普通の写真（静止画）にする方法",
+   "card": "一枚だけLiveをオフにする方法と、まとめて変換して実際に容量を空ける方法。"
+  }
+ }
+}

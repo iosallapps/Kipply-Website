@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Przejdź do treści",
+  "updated": "Zaktualizowano",
+  "date": "9 grudnia 2026",
+  "cta_h2": "Odzyskaj swoje <em>miejsce.</em>",
+  "cta_lede": "Kipply to aplikacja czyszcząca na iPhone’a i iPada. Pobierzesz ją za darmo, a twoje zdjęcia są sprawdzane na urządzeniu.",
+  "download": "Pobierz z App Store",
+  "more_guides": "Więcej przewodników",
+  "read_guide": "Czytaj przewodnik",
+  "crumb_guides": "Przewodniki",
+  "crumb_aria": "Ścieżka nawigacji",
+  "langs_label": "Także w języku",
+  "langs_aria": "Języki",
+  "og_alt": "Aplikacja czyszcząca Kipply na iPhonie."
+ },
+ "chrome": {
+  "Features": "Funkcje",
+  "Privacy": "Prywatność",
+  "FAQ": "FAQ",
+  "Guides": "Przewodniki",
+  "Support": "Pomoc",
+  "Download": "Pobierz",
+  "Kipply home": "Strona główna Kipply",
+  "Primary": "Główna",
+  "Open menu": "Otwórz menu",
+  "Close menu": "Zamknij menu",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "Aplikacja czyszcząca na iPhone’a i iPada: duplikaty zdjęć, duże filmy i bałagan, sprzątane na twoim urządzeniu.",
+  "Legal": "Informacje prawne",
+  "Privacy Policy": "Polityka prywatności",
+  "Terms of Service": "Warunki korzystania",
+  "Help Center": "Centrum pomocy",
+  "More apps by Visto Apps": "Więcej aplikacji Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, marka Dariusa Cirjana",
+  "Made by": "Stworzone przez"
+ },
+ "index": {
+  "title": "Przewodniki po czyszczeniu iPhone’a: miejsce i zdjęcia",
+  "desc": "Przewodniki krok po kroku: jak zwolnić miejsce na iPhonie, usunąć duplikaty zdjęć, skompresować filmy, połączyć kontakty i wyłączyć Live Photo.",
+  "h1": "Przewodniki po czyszczeniu iPhone’a",
+  "lede": "Proste odpowiedzi krok po kroku na problemy z miejscem i bałaganem, których ludzie szukają najczęściej. Każdy przewodnik zaczyna od tego, co iOS potrafi za darmo, a potem pokazuje szybszy sposób z Kipply, jeśli taki jest."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "brak-miejsca-iphone",
+   "title": "Brak miejsca na iPhonie: co zrobić, krok po kroku",
+   "desc": "Brak miejsca na iPhonie i pełna pamięć mimo iCloud? Czym są Dane systemowe, czemu więcej iCloud nie pomaga i jak odzyskać miejsce.",
+   "h1": "Brak miejsca na iPhonie: co zrobić",
+   "card": "Co zapełnia iPhone’a, czym są Dane systemowe i dlaczego więcej miejsca w iCloud nie zwalnia telefonu."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "duplikaty-zdjec-iphone",
+   "title": "Duplikaty zdjęć na iPhonie: jak je usunąć",
+   "desc": "Duplikaty zdjęć na iPhonie: jak je usunąć w bezpłatnym zbiorze Duplikaty w Zdjęciach i posprzątać podobne, rozmyte zdjęcia i stare zrzuty ekranu.",
+   "h1": "Duplikaty zdjęć na iPhonie: jak je usunąć",
+   "card": "Bezpłatny zbiór Duplikaty w aplikacji Zdjęcia i co zrobić z prawie identycznymi ujęciami, których nie wyłapuje."
+  },
+  "free-up-space-iphone": {
+   "slug": "jak-zwolnic-miejsce-na-iphone",
+   "title": "Jak zwolnić miejsce na iPhonie (także pod aktualizację)",
+   "desc": "Jak zwolnić miejsce na iPhonie w praktycznej kolejności: zdjęcia i filmy, wiadomości, aplikacje, a na koniec aktualizacja iOS.",
+   "h1": "Jak zwolnić miejsce na iPhonie",
+   "card": "Praktyczna kolejność działań i co zrobić, gdy aktualizacja iOS potrzebuje więcej miejsca."
+  },
+  "compress-video-iphone": {
+   "slug": "zmniejszyc-rozmiar-filmu-iphone",
+   "title": "Jak zmniejszyć rozmiar filmu na iPhonie i go wysłać",
+   "desc": "Jak zmniejszyć rozmiar filmu na iPhonie bez utraty chwili: przytnij go, nagrywaj mniejsze, użyj kompresji wideo i wyślij duży plik e-mailem.",
+   "h1": "Jak zmniejszyć rozmiar filmu na iPhonie",
+   "card": "Zmniejsz duże klipy, które chcesz zachować, i wyślij duże filmy e-mailem bez błędu rozmiaru."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "duplikaty-kontaktow-iphone",
+   "title": "Duplikaty kontaktów na iPhonie: jak je połączyć",
+   "desc": "Duplikaty kontaktów na iPhonie: jak je połączyć wbudowaną opcją Przejrzyj duplikaty i co zrobić, gdy nie widać zduplikowanych kontaktów.",
+   "h1": "Duplikaty kontaktów na iPhonie: jak je połączyć",
+   "card": "Wbudowane złączanie w Kontaktach i dlaczego niektóre duplikaty nigdy się tam nie pokazują."
+  },
+  "hide-photos-iphone": {
+   "slug": "ukryte-zdjecia-iphone",
+   "title": "Jak ukryć zdjęcia na iPhonie (album Ukryte i sejf)",
+   "desc": "Jak ukryć zdjęcia na iPhonie w albumie Ukryte z Face ID, czego on nie chroni i kiedy warto użyć osobnego sejfu z własnym PIN-em.",
+   "h1": "Jak ukryć zdjęcia na iPhonie",
+   "card": "Album Ukryte, jak jest zablokowany i kiedy lepszy jest osobny sejf z własnym kodem PIN."
+  },
+  "live-photo-to-still": {
+   "slug": "wylaczyc-live-photo-iphone",
+   "title": "Jak wyłączyć Live Photo na zdjęciu i na stałe",
+   "desc": "Jak wyłączyć Live Photo na iPhonie na jednym zdjęciu i na stałe, czemu samo wyłączenie nie oszczędza miejsca i jak zamienić wiele zdjęć Live iPhone naraz.",
+   "h1": "Jak wyłączyć Live Photo",
+   "card": "Wyłącz Live dla jednego zdjęcia albo zamień wiele naraz, by naprawdę odzyskać miejsce."
+  }
+ }
+}

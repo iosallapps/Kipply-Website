@@ -7,8 +7,10 @@ The English pages in the site root are the source. This script
   2. generates the real Romanian pages in ro/ (index, support, privacy, terms) from the
      English body (text nodes through RO_TEXT), _tools/ro_support_body.html and the
      Romanian legal fragments (visto-apps/tools/legal/adapters/fragments.py),
-  3. builds the English-only guides in guides/ from _tools/guides/<slug>.html (body
-     fragments) with the site header and footer cut from index.html, their JSON-LD
+  3. builds the guides in guides/ from _tools/guides/<slug>.html (body fragments) and their
+     translations in /<lang>/guides/ from _tools/guides/<lang>/ + _tools/guides/i18n/<lang>.json
+     (KIPPLY_LANGS=ro,de limits the build to some languages, KIPPLY_NO_I18N=1 skips them),
+     with the site header and footer cut from the home page, their JSON-LD
      (Article, BreadcrumbList, FAQPage from the visible FAQ, HowTo from the visible
      <ol class="guide-steps" data-howto>) and the guides index,
   4. rewrites sitemap.xml and robots.txt.
@@ -16,6 +18,7 @@ Re-run after every edit of an English page or a guide fragment.
 """
 import html
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261209g"
+ASSET_V = "20261209h"
 LASTMOD = "2026-11-15"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
@@ -37,7 +40,7 @@ PAGES = {
         "title": {"en": "Kipply: Phone Cleaner, Delete Duplicate Photos", "ro": "Kipply: Curățare Poze Telefon, Șterge Duplicate"},
         "desc": {
             "en": "Phone cleaner for iPhone: find duplicate and similar photos, shrink big videos, merge duplicate contacts and free up storage, all on your device.",
-            "ro": "Kipply curăță telefonul: găsește poze duplicate și similare, micșorează clipurile mari, unește contactele duplicate și eliberează spațiu, direct pe iPhone.",
+            "ro": "Kipply curăță telefonul: găsește poze duplicate și similare, micșorează clipurile mari, unește contactele duplicate și eliberează spațiu pe iPhone.",
         },
         "og_desc": {
             "en": "Free up storage on your iPhone. Kipply finds duplicate photos, similar shots and screenshots, compresses big videos and merges duplicate contacts, on your device.",
@@ -72,7 +75,8 @@ PAGES = {
         "crumb": {"en": "Terms of Use", "ro": "Termeni de utilizare"},
     },
 }
-LOCALE = {"en": "en_US", "ro": "ro_RO"}
+LOCALE = {"en": "en_US", "ro": "ro_RO", "de": "de_DE", "fr": "fr_FR", "es": "es_ES", "it": "it_IT", "pt-BR": "pt_BR",
+          "ja": "ja_JP", "ko": "ko_KR", "nl": "nl_NL", "pl": "pl_PL", "tr": "tr_TR"}
 
 OG_ALT = {
     "en": "The Kipply phone cleaner Home tab on an iPhone, beside the words Swipe your camera roll clean.",
@@ -90,26 +94,18 @@ RO_TEXT = {
     "FAQ": "Întrebări",
     "Support": "Asistență",
     "Download": "Descarcă",
-    "Phone cleaner for photos and videos on iPhone and iPad": "Curățare poze și video pe iPhone și iPad",
-    "Swipe your camera roll": "Curăță-ți galeria",
-    "clean.": "prin glisare.",
-    "Kipply helps you delete the photos and videos you no longer need. Swipe left to delete, right to keep, up to skip. Your photos never leave your device.": "Kipply te ajută să ștergi pozele și clipurile video de care nu mai ai nevoie. Glisezi la stânga ca să ștergi, la dreapta ca să păstrezi, în sus ca să sari peste. Pozele tale nu părăsesc telefonul.",
     "Download on the App Store": "Descarcă din App Store",
     "See how it works": "Vezi cum funcționează",
     "Photos stay on your device": "Pozele rămân pe telefon",
     "Scanning runs on your iPhone": "Scanarea rulează pe iPhone",
     "No account": "Fără cont",
     "Nothing to sign up for": "Nu te înregistrezi nicăieri",
-    "Free to use": "Gratuită",
-    "25 swipes a day, with ads": "25 de glisări pe zi, cu reclame",
     "Duplicates": "Duplicate",
     "Videos": "Clipuri video",
     "Screenshots": "Capturi de ecran",
     "Similar": "Similare",
     "How Kipply works": "Cum funcționează Kipply",
     "Five tabs.": "Cinci file.",
-    "One lighter library.": "O galerie mai ușoară.",
-    "Home, Swipe, Smart, Deleted and Discover: the same screens you will find in the app, each doing one job.": "Acasă, Glisare, Smart, Șterse și Descoperă: aceleași ecrane din aplicație, fiecare cu o singură treabă.",
     "Swipe": "Glisare",
     "One photo": "O poză",
     "at a time.": "pe rând.",
@@ -131,48 +127,28 @@ RO_TEXT = {
     "Deleted tab": "Fila Șterse",
     "You decide": "Tu decizi",
     "what goes.": "ce pleacă.",
-    "Swiped photos wait in the Deleted tab until you decide to restore them or delete them for good. Once you confirm, they move to Recently Deleted in the Photos app, where iOS keeps them for 30 days.": "Pozele glisate la ștergere așteaptă în fila Șterse până decizi să le restaurezi sau să le ștergi definitiv. După ce confirmi, ajung în Șterse recent din aplicația Fotografii, unde iOS le păstrează 30 de zile.",
     "Restore with one tap": "Restaurezi dintr-o atingere",
     "Or swipe right on an item to bring it back.": "Sau glisezi la dreapta pe un element ca să-l readuci.",
     "Delete all, or just a selection": "Ștergi tot sau doar o selecție",
     "Nothing goes until you confirm": "Nimic nu pleacă până nu confirmi",
     "iOS asks before anything is removed.": "iOS cere acordul înainte să elimine ceva.",
-    "Discover": "Descoperă",
     "Memories": "Amintiri",
     "worth keeping.": "care merită păstrate.",
-    "Every day, Memory of the Day on Home brings back an older photo. Discover shows the photos you took on this date in past years and lets you browse your library month by month.": "În fiecare zi, Amintirea zilei de pe ecranul principal readuce o poză mai veche. Descoperă îți arată pozele făcute în această zi în anii trecuți și te lasă să răsfoiești galeria lună de lună.",
     "On This Date": "În această zi",
     "Photos from this day in past years.": "Poze din această zi, din anii trecuți.",
     "Month by month": "Lună de lună",
     "Browse your library and clear what you no longer need.": "Răsfoiești galeria și ștergi ce nu mai ai nevoie.",
     "Memory of the Day": "Amintirea zilei",
-    "One older photo, every day, on Home.": "O poză mai veche în fiecare zi, pe ecranul principal.",
     "Statistics and streak": "Statistici și serie",
     "Cleaning that feels": "O curățenie care se simte",
     "like a game.": "ca un joc.",
-    "Earn XP for every photo you review, level up, keep your daily streak going and complete daily and weekly challenges.": "Primești XP pentru fiecare poză verificată, urci în niveluri, îți ții seria zilnică și finalizezi provocări zilnice și săptămânale.",
     "Daily streak": "Serie zilnică",
     "Keep it going one session at a time.": "Ține-o vie, o sesiune pe rând.",
     "This week, this month, all time": "Săptămâna aceasta, luna aceasta, de la început",
     "What you have freed, reviewed, kept and deleted.": "Ce ai eliberat, verificat, păstrat și șters.",
-    "Daily and weekly challenges": "Provocări zilnice și săptămânale",
-    "Earn XP and level up.": "Câștigi XP și urci în niveluri.",
-    "Two cards from the Home tab: your streak and level, and how much of your library you have reviewed.": "Două carduri din fila Acasă: seria și nivelul tău, și cât din galerie ai verificat.",
-    "And on Home": "Și pe ecranul principal",
-    "Everything": "Totul",
-    "at a glance.": "dintr-o privire.",
-    "Your space, in numbers": "Spațiul tău, în cifre",
-    "Home shows how much space you can recover, how much you have saved so far and how much of your library you have reviewed.": "Ecranul principal arată cât spațiu poți recupera, cât ai economisit până acum și cât din galerie ai verificat.",
-    "Library Insights": "Analiza bibliotecii",
-    "Counts your blurry photos, screenshots, Live Photos and photos without people, and takes you straight into a swipe session for any of them.": "Numără pozele neclare, capturile de ecran, Live Photos și pozele fără persoane, și te duce direct într-o sesiune de glisare pentru oricare dintre ele.",
-    "Siri and Control Center": "Siri și Centrul de control",
-    "Ask Siri to clean your photos or scan your library, or add the Free Up Space control to Control Center.": "Roagă Siri să-ți curețe pozele sau să scaneze galeria, ori adaugă controlul Eliberează spațiu în Centrul de control.",
-    "iPhone and iPad": "iPhone și iPad",
-    "Kipply requires iOS 17 or later and works on iPhone and iPad.": "Kipply necesită iOS 17 sau mai nou și merge pe iPhone și pe iPad.",
     "Private by design": "Confidențială prin construcție",
     "Your photos never": "Pozele tale nu",
     "leave your device.": "părăsesc telefonul.",
-    "Kipply analyzes your photos on your device. Your photos and videos never leave it, and there is no account to create. Where the law requires consent, ads and analytics wait for your answer.": "Kipply îți analizează pozele pe dispozitiv. Pozele și clipurile tale nu îl părăsesc, iar nu trebuie să creezi niciun cont. Unde legea cere consimțământ, reclamele și statisticile așteaptă răspunsul tău.",
     "Read the Privacy Policy": "Citește Politica de confidențialitate",
     "On-device scanning": "Scanare pe dispozitiv",
     "Duplicates, similar shots and screenshots are found on your iPhone.": "Duplicatele, pozele similare și capturile de ecran sunt găsite pe iPhone.",
@@ -183,28 +159,19 @@ RO_TEXT = {
     "Questions,": "Întrebări,",
     "answered.": "cu răspunsuri.",
     "Is Kipply free?": "Este Kipply gratuită?",
-    "Kipply is free to use, with 25 swipes a day, a limit on how many items you can delete at once, and ads. Kipply Pro is an auto-renewing subscription that removes both limits and the ads.": "Kipply se poate folosi gratuit, cu 25 de glisări pe zi, o limită pentru câte elemente ștergi odată și reclame. Kipply Pro este un abonament cu reînnoire automată care elimină ambele limite și reclamele.",
-    "It is offered weekly or monthly at the price shown in the app for your region. If your Apple Account is eligible for a free trial, currently 3 days, its length is shown before you subscribe.": "Se oferă săptămânal sau lunar, la prețul afișat în aplicație pentru regiunea ta. Dacă Apple Account-ul tău este eligibil pentru o perioadă de probă gratuită, în prezent de 3 zile, durata ei apare înainte să te abonezi.",
     "Do my photos leave my device?": "Pozele mele părăsesc telefonul?",
     "No. Scanning, comparing and deleting all happen on your iPhone or iPad. Kipply has no account, and we have no access to your photos or videos.": "Nu. Scanarea, compararea și ștergerea se fac pe iPhone sau iPad. Kipply nu are cont, iar noi nu avem acces la pozele sau clipurile tale.",
     "What happens when I delete something?": "Ce se întâmplă când șterg ceva?",
-    "Items you swipe left wait in the Deleted tab, still in your Photos library, until you confirm. When you confirm, iOS asks for your permission and moves them to the Recently Deleted album in the Photos app, where Apple keeps them for 30 days.": "Elementele glisate la stânga așteaptă în fila Șterse, încă în biblioteca Fotografii, până confirmi. Când confirmi, iOS îți cere acordul și le mută în albumul Șterse recent din aplicația Fotografii, unde Apple le păstrează 30 de zile.",
     "After that they are gone for good, so back up anything you want to keep first.": "După aceea dispar definitiv, așa că salvează mai întâi ce vrei să păstrezi.",
     "Does Kipply clean caches, app data or system storage?": "Curăță Kipply memoria cache, datele aplicațiilor sau spațiul de sistem?",
-    "No. Kipply works only on the photos and videos in your Photos library.": "Nu. Kipply lucrează doar cu pozele și clipurile video din biblioteca ta Fotografii.",
-    "No. iOS does not let any app clear caches, other apps' data or system storage. Kipply works on your Photos library and, if you allow it, your contacts.": "Nu. iOS nu permite niciunei aplicații să șteargă memoria cache, datele altor aplicații sau spațiul de sistem. Kipply lucrează cu biblioteca Fotografii și, dacă îi permiți, cu contactele tale.",
+    "No. iOS does not let any app clear caches, other apps' data or system storage. Kipply works on your Photos library and, if you allow it, your contacts.": "Nu. iOS nu permite niciunei aplicații să șteargă memoria cache, datele altor aplicații sau spațiul de sistem. Kipply lucrează cu biblioteca Poze și, dacă îi permiți, cu contactele tale.",
     "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "Curățare pentru iPhone și iPad: poze duplicate, clipuri mari și dezordine, curățate direct pe dispozitiv.",
     "Which devices does Kipply support?": "Ce dispozitive suportă Kipply?",
     "Does Kipply work offline?": "Merge Kipply fără internet?",
-    "Yes, for photos and videos stored on your device. Swiping, scanning and deleting work without an internet connection. You need a connection to load photos stored only in iCloud, to buy or restore Kipply Pro, and for ads to load.": "Da, pentru pozele și clipurile stocate pe dispozitiv. Glisarea, scanarea și ștergerea merg fără conexiune la internet. Ai nevoie de conexiune ca să încarci pozele stocate doar în iCloud, ca să cumperi sau să restaurezi Kipply Pro și ca să se încarce reclamele.",
-    "How do I cancel Kipply Pro?": "Cum anulez Kipply Pro?",
-    "Subscriptions are managed by Apple. Open the Settings app, tap your name, then Subscriptions, then Kipply. If you cancel, Kipply Pro stays active until the end of the period you have already paid for. Deleting the app does not cancel a subscription.": "Abonamentele sunt gestionate de Apple. Deschide aplicația Setări, atinge numele tău, apoi Abonamente, apoi Kipply. Dacă anulezi, Kipply Pro rămâne activ până la sfârșitul perioadei deja plătite. Ștergerea aplicației nu anulează abonamentul.",
     "More answers in the Help Center": "Mai multe răspunsuri în Centrul de ajutor",
     "Free to download": "Descărcare gratuită",
     "Get your": "Recapătă-ți",
     "space back.": "spațiul.",
-    "Start with today's 25 swipes. Your photos stay on your device the whole time.": "Începe cu cele 25 de glisări de azi. Pozele tale rămân tot timpul pe telefon.",
-    "Requires iOS 17 or later. iPhone and iPad.": "Necesită iOS 17 sau mai nou. iPhone și iPad.",
     "Photo and video cleaner for iPhone and iPad. Swipe to delete, on your device.": "Curățare poze și video pentru iPhone și iPad. Glisezi ca să ștergi, direct pe dispozitiv.",
     "App Store": "App Store",
     "Legal": "Informații juridice",
@@ -220,11 +187,49 @@ RO_TEXT = {
     "Kipply": "Kipply",
     "Visto Apps": "Visto Apps",
     "Contents": "Cuprins",
+    "Phone cleaner for iPhone and iPad": "Curățare telefon pentru iPhone și iPad",
+    "Free up space": "Eliberează spațiu",
+    "on your iPhone.": "pe iPhone.",
+    "Kipply finds duplicates, similar photos, screenshots and videos in one scan. Its Cleaner tools turn Live Photos into stills, compress videos, merge duplicate contacts and lock private photos in a vault. Everything runs on your device.": "Kipply găsește duplicate, poze similare, capturi de ecran și clipuri video dintr-o singură scanare. Instrumentele din fila Curățare transformă Live Photos în poze statice, comprimă videoclipurile, unesc contactele duplicate și încuie pozele private într-un seif. Totul rulează pe dispozitiv.",
+    "With ads in the free version": "Cu reclame în versiunea gratuită",
+    "One lighter iPhone.": "Un iPhone mai ușor.",
+    "Home, Swipe, Smart, Cleaner and Deleted: Smart finds the clutter, Cleaner holds the tools, Swipe lets you review by hand, and Deleted waits for your OK.": "Acasă, Glisare, Smart, Curățare și Șterse: Smart găsește dezordinea, Curățare are instrumentele, Glisare te lasă să verifici manual, iar Șterse așteaptă acordul tău.",
+    "Everything you remove in Kipply waits in the Deleted tab until you decide to restore it or delete it for good. Once you confirm, it moves to Recently Deleted in the Photos app, where iOS keeps it for 30 days.": "Tot ce elimini în Kipply așteaptă în fila Șterse până decizi să restaurezi sau să ștergi definitiv. După ce confirmi, ajunge în Șterse recent din aplicația Poze, unde iOS îl păstrează 30 de zile.",
+    "On Home": "Pe ecranul Acasă",
+    "Below your storage, Home brings back a Memory of the Day, shows the photos you took on this date in past years and lets you browse your library month by month.": "Sub spațiul de stocare, ecranul Acasă îți aduce Amintirea zilei, îți arată pozele făcute în această zi în anii trecuți și te lasă să răsfoiești galeria lună de lună.",
+    "One older photo, every day.": "O poză mai veche, în fiecare zi.",
+    "Kipply showing an On This Date card and photos grouped by month.": "Kipply cu un card În această zi și poze grupate pe luni.",
+    "Earn XP as you review your photos, level up and keep your daily streak going. Statistics show what you have freed, reviewed, kept and deleted.": "Primești XP pe măsură ce îți verifici pozele, urci în niveluri și îți ții seria zilnică. Statisticile arată ce ai eliberat, verificat, păstrat și șters.",
+    "Levels and XP": "Niveluri și XP",
+    "Every session counts toward the next level.": "Fiecare sesiune te apropie de nivelul următor.",
+    "Your daily streak, your level and your XP, as Kipply tracks them.": "Seria zilnică, nivelul și XP-ul tău, așa cum le ține Kipply.",
+    "Cleaner tab": "Fila Curățare",
+    "Four tools.": "Patru instrumente.",
+    "One tab.": "O singură filă.",
+    "Next to a Storage card with your capacity and free space, the Cleaner tab holds the tools for the clutter a scan cannot clear on its own.": "Lângă cardul Stocare, cu capacitatea și spațiul liber, fila Curățare are instrumentele pentru dezordinea pe care o scanare nu o rezolvă singură.",
+    "Live Photos": "Live Photos",
+    "Turns the Live Photos you pick into stills and shows how much each one saves. The stills keep their date, place, favorite and albums.": "Transformă în poze statice Live Photos alese de tine și îți arată cât economisește fiecare. Pozele statice își păstrează data, locul, marcajul de favorită și albumele.",
+    "Compress Videos": "Comprimă videoclipurile",
+    "Makes a smaller High Efficiency copy of a big video and keeps its date, place and albums. The original waits in the Deleted tab.": "Face o copie mai mică, în format Eficiență înaltă, a unui clip mare și îi păstrează data, locul și albumele. Originalul așteaptă în fila Șterse.",
+    "Duplicate Contacts": "Contacte duplicate",
+    "Merges cards for the same person into one and keeps every number and email, with Undo last merge. Matches under different names are listed for you to review.": "Unește fișele aceleiași persoane într-una singură și păstrează toate numerele și adresele de email, cu Anulează ultima comasare. Potrivirile cu nume diferite sunt listate ca să le verifici tu.",
+    "Private Vault": "Seif privat",
+    "Keeps photos and videos inside Kipply, apart from your library, locked with Face ID or Touch ID and a PIN of its own if you set one.": "Păstrează poze și clipuri video în Kipply, separat de bibliotecă, încuiate cu Face ID sau Touch ID și cu un PIN propriu, dacă setezi unul.",
+    "Kipply analyzes your photos on your device. Your photos, videos and contacts never leave it, and there is no account to create. Where the law requires consent, ads and analytics wait for your answer.": "Kipply îți analizează pozele pe dispozitiv. Pozele, clipurile video și contactele tale nu îl părăsesc și nu trebuie să îți faci niciun cont. Unde legea cere consimțământ, reclamele și statisticile așteaptă răspunsul tău.",
+    "Kipply is free to download and use, with ads and a free allowance on some features. Upgrading in the app, with a subscription or a one-time purchase, unlocks everything and removes the ads.": "Kipply se descarcă și se folosește gratuit, cu reclame și cu o cotă gratuită pentru unele funcții. Varianta completă, cumpărată în aplicație printr-un abonament sau printr-o achiziție unică, deblochează tot și elimină reclamele.",
+    "Prices for your region are shown in the app before you buy. If your Apple Account is eligible for a free trial, its length is shown there too.": "Prețurile pentru regiunea ta apar în aplicație înainte să cumperi. Dacă contul tău Apple este eligibil pentru o perioadă de probă gratuită, durata ei apare tot acolo.",
+    "Items you delete in Kipply wait in the Deleted tab, still in your Photos library, until you confirm. When you confirm, iOS asks for your permission and moves them to the Recently Deleted album in the Photos app, where Apple keeps them for 30 days.": "Elementele șterse în Kipply așteaptă în fila Șterse, încă în biblioteca Poze, până confirmi. Când confirmi, iOS îți cere acordul și le mută în albumul Șterse recent din aplicația Poze, unde Apple le păstrează 30 de zile.",
+    "Kipply requires iOS 18 or later and works on iPhone and iPad.": "Kipply necesită iOS 18 sau o versiune ulterioară și funcționează pe iPhone și iPad.",
+    "Yes, for photos and videos stored on your device. Swiping, scanning and deleting work without an internet connection. You need a connection to load photos stored only in iCloud, to buy or restore a purchase, and for ads to load.": "Da, pentru pozele și clipurile stocate pe dispozitiv. Glisarea, scanarea și ștergerea merg fără conexiune la internet. Ai nevoie de conexiune ca să încarci pozele stocate doar în iCloud, ca să cumperi sau să restaurezi o achiziție și ca să se încarce reclamele.",
+    "How do I cancel my subscription?": "Cum îmi anulez abonamentul?",
+    "Subscriptions are managed by Apple. Open the Settings app, tap your name, then Subscriptions, then Kipply. If you cancel, your subscription stays active until the end of the period you have already paid for. Deleting the app does not cancel a subscription.": "Abonamentele sunt gestionate de Apple. Deschide aplicația Configurări, atinge numele tău, apoi Abonamente, apoi Kipply. Dacă anulezi, abonamentul rămâne activ până la sfârșitul perioadei deja plătite. Ștergerea aplicației nu anulează abonamentul.",
+    "Start with a scan of your library. Your photos stay on your device the whole time.": "Începe cu o scanare a galeriei. Pozele tale rămân tot timpul pe telefon.",
+    "Requires iOS 18 or later. iPhone and iPad.": "Necesită iOS 18 sau o versiune ulterioară. iPhone și iPad.",
+    "Guides": "Ghiduri",
     "The Kipply phone cleaner Home tab on an iPhone: a day streak and level card, how much storage you can recover, Quick Actions for duplicates, videos, screenshots and similar photos, and a Memory of the Day.": "Fila Acasă din Kipply pe un iPhone: cardul cu seria zilnică și nivelul, cât spațiu poți recupera, Acțiuni rapide pentru duplicate, clipuri video, capturi de ecran și poze similare, și Amintirea zilei.",
     "The Swipe tab in Kipply: a photo card being dragged to the left with a Delete label, and Delete, Skip and Keep buttons below it.": "Fila Glisare din Kipply: o poză trasă spre stânga cu eticheta Șterge, și butoanele Șterge, Omite și Păstrează dedesubt.",
     "Smart Clean in Kipply showing groups of similar photos, with one photo in each group marked Best and the others selected for deletion.": "Curățarea inteligentă din Kipply cu grupuri de poze similare: o poză din fiecare grup e marcată Recomandat, iar celelalte sunt selectate pentru ștergere.",
     "The Deleted tab in Kipply with three items selected and Restore 3 and Delete 3 buttons at the bottom.": "Fila Șterse din Kipply cu trei elemente selectate și butoanele Restaurează 3 și Șterge 3 în partea de jos.",
-    "The Discover tab in Kipply with an On This Date card and photos grouped by month.": "Fila Descoperă din Kipply cu un card În această zi și poze grupate pe luni.",
     "Kipply's streak card: a 1 day streak, Level 2 with 160 XP, and a progress bar reading 40 XP to Level 3.": "Cardul cu seria din Kipply: o serie de 1 zi, nivelul 2 cu 160 XP și o bară de progres cu 40 XP până la nivelul 3.",
     "Kipply's progress card: Library Organized at 40 percent with Keep going, and 0 MB saved so far.": "Cardul de progres din Kipply: biblioteca organizată în proporție de 40 la sută, cu mesajul Continuă!, și 0 MB economisiți până acum.",
 }
@@ -273,7 +278,7 @@ def head_for(page, lang, body_html):
         graph.append({
             "@type": "MobileApplication", "@id": BASE + "/#app", "name": "Kipply",
             "alternateName": "Kipply: Phone Cleaner",
-            "description": APP_DESC[lang], "operatingSystem": "iOS 17.0 or later",
+            "description": APP_DESC[lang], "operatingSystem": "iOS 18.0 or later",
             "applicationCategory": "UtilitiesApplication", "url": url,
             "image": BASE + "/img/icon.webp",
             "screenshot": [f"{BASE}/img/screens/{s}-720.webp" for s in SCREENS],
@@ -434,7 +439,15 @@ def build_page(page):
     en = re.sub(r'(<script src=")/?script\.js[^"]*"', rf'\1/script.js?v={ASSET_V}"', en)
     src_path.write_text(en)
 
-    ro = strip_guides(en).replace('<html lang="en">', '<html lang="ro">')
+    ro_guides = page == "index" and has_guide(next(iter(GUIDES)), "ro")
+    if ro_guides:
+        # the Romanian guides block goes in after translation; the menu links point at /ro/guides/
+        ro = re.sub(r"<!--guides:start-->.*?<!--guides:end-->", "@@GUIDES@@", en, flags=re.S)
+        ro = ro.replace('<a href="/guides/">', '<a href="/ro/guides/">').replace('<html lang="en">', '<html lang="ro">')
+    elif "ro" in I18N:
+        ro = en.replace('<a href="/guides/">', '<a href="/ro/guides/">').replace('<html lang="en">', '<html lang="ro">')
+    else:
+        ro = strip_guides(en).replace('<html lang="en">', '<html lang="ro">')
     region = None
     if page == "support":
         a = ro.index("<h1>Support &amp; Help Center</h1>")
@@ -449,6 +462,8 @@ def build_page(page):
     ro, missing = translate_body(ro)
     if region:
         ro = ro.replace("@@REGION@@", region[2])
+    if ro_guides:
+        ro = ro.replace("@@GUIDES@@", home_guides_section("ro"))
     ro = re.sub(r'<a class="lang-switch"[^>]*>[^<]*</a>', switch_link(page, "ro"), ro, 1)
     ro = ro_paths(ro)
     m = re.search(r"<head>.*?</head>", ro, re.S)
@@ -459,7 +474,7 @@ def build_page(page):
     return missing
 
 
-# ---------- guides (English only) ----------
+# ---------- guides (English source, translations in _tools/guides/i18n) ----------
 GUIDES_LASTMOD = "2026-12-09"
 GUIDES_INDEX = {
     "title": "iPhone Cleaning Guides: Storage, Photos, Contacts",
@@ -517,26 +532,123 @@ STORE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><p
 ARROW = '<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>'
 
 
-def guide_url(slug=None):
-    return f"{BASE}/guides/" + (f"{slug}/" if slug else "")
+# ---------- guide translations ----------
+# _tools/guides/i18n/<lang>.json holds a language's guide metadata (slug, title, desc, h1,
+# card per English slug), its guides index, the template strings ("ui") and the header and
+# footer labels ("chrome"); _tools/guides/<lang>/<english-slug>.html holds the body.
+# A guide missing from a language is simply not built there; hreflang, the language
+# switcher and the sitemap only list the translations that exist.
+LANG_ORDER = ["en", "ro", "de", "fr", "es", "it", "pt-BR", "ja", "ko", "nl", "pl", "tr"]
+LANG_NAME = {"en": "English", "ro": "Română", "de": "Deutsch", "fr": "Français", "es": "Español", "it": "Italiano",
+             "pt-BR": "Português (Brasil)", "ja": "日本語", "ko": "한국어", "nl": "Nederlands", "pl": "Polski", "tr": "Türkçe"}
+CJK = ("ja", "ko")
+EN_UI = {
+    "skip": "Skip to content",
+    "updated": "Updated",
+    "date": "December 9, 2026",
+    "cta_h2": "Get your <em>space back.</em>",
+    "cta_lede": "Kipply is a phone cleaner for iPhone and iPad. Free to download, and your photos are checked on your device.",
+    "download": "Download on the App Store",
+    "more_guides": "More guides",
+    "read_guide": "Read the guide",
+    "crumb_guides": "Guides",
+    "crumb_aria": "Breadcrumb",
+    "langs_label": "Also in",
+    "langs_aria": "Languages",
+    "og_alt": "The Kipply phone cleaner app on an iPhone.",
+}
 
 
-def site_chrome(current):
-    """Header and footer of the built home page, with root-absolute links, no
-    language switch (the guides are English only) and the Guides link marked."""
-    home = (ROOT / "index.html").read_text()
+def load_i18n():
+    out = {}
+    d = ROOT / "_tools" / "guides" / "i18n"
+    only = os.environ.get("KIPPLY_LANGS", "").split(",") if os.environ.get("KIPPLY_LANGS") else None
+    for lang in LANG_ORDER[1:]:
+        if only and lang not in only:
+            continue
+        f = d / f"{lang}.json"
+        if f.exists():
+            out[lang] = json.loads(f.read_text())
+    return out
+
+
+I18N = {}
+
+
+def lang_dir(lang):
+    return "" if lang == "en" else "/" + lang.lower()
+
+
+def gslug(slug, lang):
+    return slug if lang == "en" else I18N[lang]["guides"][slug]["slug"]
+
+
+def has_guide(slug, lang):
+    if lang == "en":
+        return True
+    return slug in I18N.get(lang, {}).get("guides", {}) and (ROOT / "_tools" / "guides" / lang / f"{slug}.html").exists()
+
+
+def guide_langs(slug=None):
+    """Languages that have this guide (or, with no slug, a guides index)."""
+    return [l for l in LANG_ORDER if (l == "en" or l in I18N) and (slug is None and (l == "en" or any(has_guide(s, l) for s in GUIDES)) or slug is not None and has_guide(slug, l))]
+
+
+def guide_path(slug=None, lang="en"):
+    return f"{lang_dir(lang)}/guides/" + (f"{gslug(slug, lang)}/" if slug else "")
+
+
+def guide_url(slug=None, lang="en"):
+    return BASE + guide_path(slug, lang)
+
+
+def gmeta(slug, lang):
+    return GUIDES[slug] if lang == "en" else I18N[lang]["guides"][slug]
+
+
+def ui(lang):
+    return EN_UI if lang == "en" else {**EN_UI, **I18N[lang]["ui"]}
+
+
+def home_path(lang):
+    """The Kipply home a guide's crumbs and brand point to: RO has its own, the rest use English."""
+    return "/ro/" if lang == "ro" else "/"
+
+
+def localize_chrome(block, lang):
+    """Translate the header/footer text nodes and labels of the English chrome."""
+    tr = I18N[lang].get("chrome", {})
+    def text(m):
+        raw = m.group(1)
+        t = raw.strip()
+        return ">" + raw.replace(t, tr[t]) + "<" if t in tr else m.group(0)
+    block = re.sub(r">([^<>]+)<", text, block)
+    def attr(m):
+        return f'{m.group(1)}="{tr.get(m.group(2), m.group(2))}"'
+    return re.sub(r'\b(alt|aria-label|data-label-open|data-label-close)="([^"]*)"', attr, block)
+
+
+def site_chrome(current, lang="en"):
+    """Header and footer of the built home page (the RO home for Romanian), with
+    root-absolute links, no EN/RO switch, and the Guides link pointing at this language."""
+    src = ROOT / ("ro/index.html" if lang == "ro" else "index.html")
+    home = src.read_text()
     parts = []
+    gp = guide_path(None, lang)
     for name in ("header", "footer"):
         block = home[home.index(f"<!-- @@{name} -->"):home.index(f"<!-- @@/{name} -->") + len(f"<!-- @@/{name} -->")]
         block = re.sub(r'\s*<a class="lang-switch"[^>]*>[^<]*</a>', "", block)
         block = re.sub(r'\b(href|src)="(?!https?:|mailto:|/|#)(?:\./)?([^"]*)"', r'\1="/\2"', block)
-        if name == "header":
-            block = block.replace('<a href="/guides/">Guides</a>', '<a href="/guides/" aria-current="page">Guides</a>' if current else '<a href="/guides/">Guides</a>')
+        block = re.sub(r'<a href="(?:/ro)?/guides/"( aria-current="page")?>', f'<a href="{gp}">', block)
+        if lang not in ("en", "ro"):
+            block = localize_chrome(block, lang)
+        if name == "header" and current:
+            block = block.replace(f'<a href="{gp}">', f'<a href="{gp}" aria-current="page">', 1)
         parts.append(block)
     return parts
 
 
-def howto_from_html(body, url, name_default):
+def howto_from_html(body, url, name_default, lang="en"):
     """HowTo from the first visible <ol class="guide-steps" data-howto="...">."""
     m = re.search(r'<ol class="guide-steps" data-howto="([^"]+)">(.*?)</ol>', body, re.S)
     if not m:
@@ -547,42 +659,70 @@ def howto_from_html(body, url, name_default):
         text = re.sub(r"<h3>.*?</h3>", "", li, flags=re.S)
         clean = lambda x: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
         steps.append({"@type": "HowToStep", "position": i, "name": clean(h.group(1)) if h else f"Step {i}", "text": clean(text)})
-    return {"@type": "HowTo", "@id": url + "#howto", "name": html.unescape(m.group(1)), "inLanguage": "en", "step": steps}
+    return {"@type": "HowTo", "@id": url + "#howto", "name": html.unescape(m.group(1)), "inLanguage": lang, "step": steps}
 
 
-def guide_cards(slugs, heading_level="h3"):
+def guide_cards(slugs, heading_level="h3", lang="en"):
     cards = []
+    u = ui(lang)
     for slug in slugs:
-        g = GUIDES[slug]
-        cards.append(f'<a class="glass guide-card" href="/guides/{slug}/"><{heading_level}>{esc(g["h1"])}</{heading_level}><p>{esc(g["card"])}</p><span class="more" aria-hidden="true">Read the guide</span></a>')
+        g = gmeta(slug, lang)
+        cards.append(f'<a class="glass guide-card" href="{guide_path(slug, lang)}"><{heading_level}>{esc(g["h1"])}</{heading_level}><p>{esc(g["card"])}</p><span class="more" aria-hidden="true">{esc(u["read_guide"])}</span></a>')
     return '<div class="guide-cards">\n                    ' + "\n                    ".join(cards) + "\n                </div>"
 
 
-def guide_page(title, desc, url, crumbs, article_html, graph, current=True, og_type="article"):
-    header, footer = site_chrome(current)
-    assert len(title) <= 60, (title, len(title))
-    assert 100 <= len(desc) < 155, (title, len(desc))
+def lang_switcher(slug, lang):
+    """Links to the same guide (or guides index) in the other languages."""
+    u = ui(lang)
+    items = []
+    for l in guide_langs(slug):
+        if l == lang:
+            continue
+        items.append(f'<li><a href="{guide_path(slug, l)}" hreflang="{l}" lang="{l}">{esc(LANG_NAME[l])}</a></li>')
+    if not items:
+        return ""
+    return (f'<nav class="guide-langs" aria-label="{esc(u["langs_aria"])}"><span>{esc(u["langs_label"])}</span>'
+            f'<ul>{"".join(items)}</ul></nav>')
+
+
+def guide_alternates(slug):
+    alts = [(l, guide_url(slug, l)) for l in guide_langs(slug)]
+    return alts + [("x-default", guide_url(slug, "en"))]
+
+
+def check_meta(title, desc, lang):
+    if lang in CJK:
+        assert len(title) <= 40, (lang, title, len(title))
+        assert 45 <= len(desc) <= 125, (lang, title, len(desc))
+    else:
+        assert len(title) <= 60, (lang, title, len(title))
+        assert 100 <= len(desc) < 155, (lang, title, len(desc))
+
+
+def guide_page(title, desc, url, crumbs, article_html, graph, current=True, og_type="article", lang="en", alternates=None):
+    header, footer = site_chrome(current, lang)
+    check_meta(title, desc, lang)
     pre = ['<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>',
            '<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>']
     crumb_items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
     graph = graph + [{"@type": "BreadcrumbList", "itemListElement": crumb_items}, ORG]
-    head = render_head(title, desc, desc, url, [("en", url), ("x-default", url)], "en",
-                       "The Kipply phone cleaner app on an iPhone.", pre, graph, og_type)
+    head = render_head(title, desc, desc, url, alternates or [(lang, url), ("x-default", url)], lang,
+                       ui(lang)["og_alt"], pre, graph, og_type)
     crumb_html = "".join(
         f'<li><a href="{u.replace(BASE, "")}">{esc(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(n)}</li>'
         for i, (n, u) in enumerate(crumbs))
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 {head}
 <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{esc(ui(lang)["skip"])}</a>
 
     {header}
 
     <main id="main">
         <div class="container legal-wrap">
         <article class="glass legal-page guide">
-            <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumb_html}</ol></nav>
+            <nav class="crumbs" aria-label="{esc(ui(lang)["crumb_aria"])}"><ol>{crumb_html}</ol></nav>
 {article_html}
         </article>
         </div>
@@ -596,78 +736,104 @@ def guide_page(title, desc, url, crumbs, article_html, graph, current=True, og_t
 """
 
 
+def localize_links(body, lang):
+    """In-body links to English guides point at this language's guide when it exists."""
+    def fix(m):
+        slug, rest = m.group(1), m.group(2) or ""
+        if slug in GUIDES and has_guide(slug, lang):
+            return f'href="{guide_path(slug, lang)}{rest}"'
+        return m.group(0)
+    return re.sub(r'href="/guides/([a-z0-9-]+)/(#[^"]*)?"', fix, body)
+
+
 def build_guides():
-    src_dir = ROOT / "_tools" / "guides"
-    out_dir = ROOT / "guides"
-    slugs = list(GUIDES)
-    updated = 'Updated <time datetime="{d}">{h}</time>'.format(d=GUIDES_LASTMOD, h="December 9, 2026")
+    for lang in guide_langs():
+        build_guides_lang(lang)
+
+
+def build_guides_lang(lang):
+    src_dir = ROOT / "_tools" / "guides" / ("" if lang == "en" else lang)
+    out_dir = ROOT / lang_dir(lang).lstrip("/") / "guides"
+    slugs = [s for s in GUIDES if has_guide(s, lang)]
+    u = ui(lang)
+    home = BASE + home_path(lang)
+    updated = '{u} <time datetime="{d}">{h}</time>'.format(u=esc(u["updated"]), d=GUIDES_LASTMOD, h=esc(u["date"]))
     cta = f"""
             <section class="cta-card guide-cta" aria-labelledby="cta-title">
-                <h2 id="cta-title">Get your <em>space back.</em></h2>
-                <p class="lede">Kipply is a phone cleaner for iPhone and iPad. Free to download, and your photos are checked on your device.</p>
+                <h2 id="cta-title">{u["cta_h2"]}</h2>
+                <p class="lede">{esc(u["cta_lede"])}</p>
                 <a class="btn btn-cta" href="{STORE}">
                     {STORE_ICON}
-                    Download on the App Store
+                    {esc(u["download"])}
                     {ARROW}
                 </a>
             </section>"""
     for i, slug in enumerate(slugs):
-        g = GUIDES[slug]
-        url = guide_url(slug)
-        body = (src_dir / f"{slug}.html").read_text().strip()
+        g = gmeta(slug, lang)
+        url = guide_url(slug, lang)
+        body = localize_links((src_dir / f"{slug}.html").read_text().strip(), lang)
         others = slugs[i + 1:] + slugs[:i]
         more = f"""
             <section aria-labelledby="more-title">
-                <h2 id="more-title">More guides</h2>
-                {guide_cards(others[:6])}
+                <h2 id="more-title">{esc(u["more_guides"])}</h2>
+                {guide_cards(others[:6], "h3", lang)}
             </section>"""
         article = f"""            <h1>{esc(g["h1"])}</h1>
             <p class="last-updated">{updated}</p>
+            {lang_switcher(slug, lang)}
             {body}
 {cta}
 {more}"""
-        graph = [{"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "inLanguage": "en",
+        graph = [{"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "inLanguage": lang,
                   "datePublished": GUIDES_LASTMOD, "dateModified": GUIDES_LASTMOD, "mainEntityOfPage": url,
                   "image": BASE + "/og-image.png",
                   "author": {"@id": "https://vistoapps.com/#org"}, "publisher": {"@id": "https://vistoapps.com/#org"},
                   "about": {"@type": "MobileApplication", "@id": BASE + "/#app", "name": "Kipply", "url": BASE + "/",
                             "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "installUrl": STORE}}]
-        howto = howto_from_html(body, url, g["h1"])
+        howto = howto_from_html(body, url, g["h1"], lang)
         if howto:
             graph.append(howto)
         faq = faq_from_html(body)
         if faq["mainEntity"]:
             graph.append(faq)
-        crumbs = [("Kipply", BASE + "/"), ("Guides", guide_url()), (g["h1"], url)]
-        (out_dir / slug).mkdir(parents=True, exist_ok=True)
-        (out_dir / slug / "index.html").write_text(guide_page(g["title"], g["desc"], url, crumbs, article, graph))
+        crumbs = [("Kipply", home), (u["crumb_guides"], guide_url(None, lang)), (g["h1"], url)]
+        (out_dir / gslug(slug, lang)).mkdir(parents=True, exist_ok=True)
+        (out_dir / gslug(slug, lang) / "index.html").write_text(
+            guide_page(g["title"], g["desc"], url, crumbs, article, graph, lang=lang, alternates=guide_alternates(slug)))
 
-    gi = GUIDES_INDEX
-    url = guide_url()
+    gi = GUIDES_INDEX if lang == "en" else I18N[lang]["index"]
+    url = guide_url(None, lang)
     article = f"""            <h1>{esc(gi["h1"])}</h1>
+            {lang_switcher(None, lang)}
             <p class="lede">{esc(gi["lede"])}</p>
-            {guide_cards(slugs, "h2")}
+            {guide_cards(slugs, "h2", lang)}
 {cta}"""
-    graph = [{"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": gi["title"], "inLanguage": "en",
+    graph = [{"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": gi["title"], "inLanguage": lang,
               "isPartOf": {"@id": BASE + "/#site"}, "publisher": {"@id": "https://vistoapps.com/#org"},
               "mainEntity": {"@type": "ItemList", "itemListElement": [
-                  {"@type": "ListItem", "position": i + 1, "url": guide_url(s), "name": GUIDES[s]["h1"]} for i, s in enumerate(slugs)]}}]
-    page = guide_page(gi["title"], gi["desc"], url, [("Kipply", BASE + "/"), ("Guides", url)], article, graph, og_type="website")
+                  {"@type": "ListItem", "position": i + 1, "url": guide_url(s, lang), "name": gmeta(s, lang)["h1"]} for i, s in enumerate(slugs)]}}]
+    page = guide_page(gi["title"], gi["desc"], url, [("Kipply", home), (u["crumb_guides"], url)], article, graph,
+                      og_type="website", lang=lang, alternates=guide_alternates(None))
+    out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "index.html").write_text(page)
 
 
-def home_guides_section():
-    """The guides block on the English home page (stripped from /ro/)."""
+def home_guides_section(lang="en"):
+    """The guides block on the home page: English on /, Romanian on /ro/."""
+    h = {"eyebrow": "Guides", "h2": "Storage full? <em>Start here.</em>",
+         "lede": "Step by step help for the most common iPhone clutter problems, with the free built-in fix first.",
+         "all": "All guides"} if lang == "en" else I18N[lang]["home_section"]
+    slugs = [s for s in GUIDES if has_guide(s, lang)]
     return f"""<!--guides:start-->
         <section class="section" id="guides" aria-labelledby="guides-title">
             <div class="container">
                 <div class="section-head">
-                    <span class="eyebrow">Guides</span>
-                    <h2 id="guides-title">Storage full? <em>Start here.</em></h2>
-                    <p class="lede">Step by step help for the most common iPhone clutter problems, with the free built-in fix first.</p>
+                    <span class="eyebrow">{esc(h["eyebrow"])}</span>
+                    <h2 id="guides-title">{h["h2"]}</h2>
+                    <p class="lede">{esc(h["lede"])}</p>
                 </div>
-                {guide_cards(list(GUIDES))}
-                <a class="privacy-link" href="/guides/">All guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+                {guide_cards(slugs, "h3", lang)}
+                <a class="privacy-link" href="{guide_path(None, lang)}">{esc(h["all"])} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
             </div>
         </section>
         <!--guides:end-->"""
@@ -682,10 +848,12 @@ def write_sitemap():
                      f'    <xhtml:link rel="alternate" hreflang="en" href="{lang_url(page, "en")}"/>',
                      f'    <xhtml:link rel="alternate" hreflang="ro" href="{lang_url(page, "ro")}"/>',
                      f'    <xhtml:link rel="alternate" hreflang="x-default" href="{lang_url(page, "en")}"/>', "  </url>"]
-    for url in [guide_url()] + [guide_url(slug) for slug in GUIDES]:
-        rows += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{GUIDES_LASTMOD}</lastmod>",
-                 f'    <xhtml:link rel="alternate" hreflang="en" href="{url}"/>',
-                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
+    for slug in [None] + list(GUIDES):
+        alts = guide_alternates(slug)
+        for lang, url in alts[:-1]:
+            rows += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{GUIDES_LASTMOD}</lastmod>"]
+            rows += [f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in alts]
+            rows.append("  </url>")
     rows.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(rows) + "\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
@@ -694,6 +862,8 @@ def write_sitemap():
 def main():
     if FRAG is None:
         sys.exit("usage: build_seo.py <fragments dir>")
+    if not os.environ.get("KIPPLY_NO_I18N"):
+        I18N.update(load_i18n())
     for page in PAGES:
         missing = build_page(page)
         if missing:

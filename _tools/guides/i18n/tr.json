@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "İçeriğe geç",
+  "updated": "Güncellendi",
+  "date": "9 Aralık 2026",
+  "cta_h2": "Alanınızı <em>geri kazanın.</em>",
+  "cta_lede": "Kipply, iPhone ve iPad için bir telefon temizleyicisidir. İndirmesi ücretsizdir ve fotoğraflarınız cihazınızda kontrol edilir.",
+  "download": "App Store'dan İndirin",
+  "more_guides": "Diğer rehberler",
+  "read_guide": "Rehberi oku",
+  "crumb_guides": "Rehberler",
+  "crumb_aria": "Gezinti yolu",
+  "langs_label": "Diğer diller",
+  "langs_aria": "Diller",
+  "og_alt": "Bir iPhone üzerinde Kipply telefon temizleyici uygulaması."
+ },
+ "chrome": {
+  "Features": "Özellikler",
+  "Privacy": "Gizlilik",
+  "FAQ": "SSS",
+  "Guides": "Rehberler",
+  "Support": "Destek",
+  "Download": "İndir",
+  "Kipply home": "Kipply ana sayfa",
+  "Primary": "Ana menü",
+  "Open menu": "Menüyü aç",
+  "Close menu": "Menüyü kapat",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "iPhone ve iPad için telefon temizleyici: yinelenen fotoğraflar, büyük videolar ve gereksiz dosyalar cihazınızda temizlenir.",
+  "Legal": "Yasal",
+  "Privacy Policy": "Gizlilik Politikası",
+  "Terms of Service": "Kullanım Koşulları",
+  "Help Center": "Yardım Merkezi",
+  "More apps by Visto Apps": "Visto Apps'ten diğer uygulamalar",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, Darius Cirjan'ın markası",
+  "Made by": "Geliştiren"
+ },
+ "index": {
+  "title": "iPhone Temizlik Rehberleri: Depolama, Fotoğraf, Kişiler",
+  "desc": "iPhone depolama alanı açmak için adım adım rehberler: yinelenen fotoğrafları silin, videoları sıkıştırın, kişileri birleştirin, fotoğrafları gizleyin.",
+  "h1": "iPhone temizlik rehberleri",
+  "lede": "İnsanların en çok aradığı depolama ve dağınıklık sorunlarına sade, adım adım cevaplar. Her rehber önce iOS’in zaten ücretsiz yapabildiklerini anlatır, varsa Kipply ile daha hızlı yolu gösterir."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "iphone-depolama-dolu",
+   "title": "iPhone Depolama Alanı Dolu mu? Adım Adım Çözüm",
+   "desc": "iPhone depolama alanı dolu uyarısı neden çıkar, Sistem Verileri nedir, iCloud alanı almak neden yetmez ve güncellemeden sonra nasıl yer açılır?",
+   "h1": "iPhone depolama alanı dolu: ne yapmalıyım?",
+   "card": "iPhone’u neyin doldurduğu, Sistem Verileri’nin ne olduğu ve daha fazla iCloud alanının telefonda neden yer açmadığı."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "iphone-yinelenen-fotograflari-silme",
+   "title": "iPhone Yinelenen Fotoğrafları Silme: Adım Adım",
+   "desc": "Yinelenenler albümüyle aynı fotoğrafları ücretsiz birleştirin, sonra geride kalan benzer çekimleri, bulanık kareleri ve ekran resimlerini temizleyin.",
+   "h1": "iPhone yinelenen fotoğrafları silme",
+   "card": "Fotoğraflar’daki ücretsiz Yinelenenler albümü ve onun yakalamadığı neredeyse aynı fotoğraflar için yapılacaklar."
+  },
+  "free-up-space-iphone": {
+   "slug": "iphone-yer-acma",
+   "title": "iPhone Yer Açma: Hafıza Boşaltmanın Doğru Sırası",
+   "desc": "iPhone yer açma için pratik bir sıra: önce fotoğraflar ve videolar, sonra mesajlar, uygulamalar ve indirmeler. Güncelleme sığmıyorsa ne yapılacağı da var.",
+   "h1": "iPhone yer açma: hafıza nasıl boşaltılır?",
+   "card": "Pratik bir hücum sırası ve bir iOS güncellemesi daha fazla yer istediğinde yapılacaklar."
+  },
+  "compress-video-iphone": {
+   "slug": "iphone-video-boyutu-kucultme",
+   "title": "iPhone Video Boyutu Küçültme (E-posta İçin de)",
+   "desc": "iPhone video boyutu küçültmenin yolları: kırpın, bundan sonra daha küçük çekin, videoyu sıkıştırın ve büyük dosyaları Mail Drop ile e-postayla gönderin.",
+   "h1": "iPhone video boyutu küçültme",
+   "card": "Saklamak istediğiniz büyük klipleri küçültün, büyük videoları boyut hatası almadan e-postayla gönderin."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "iphone-kisileri-birlestirme",
+   "title": "iPhone Yinelenen Kişileri Birleştirme (Çıkmıyorsa)",
+   "desc": "iPhone yinelenen kişileri birleştirme: yerleşik Yinelenenler seçeneğiyle nasıl yapılır, kişiler çift görünüyor ama seçenek çıkmıyorsa ne yapılır?",
+   "h1": "iPhone yinelenen kişileri birleştirme",
+   "card": "Kişiler’deki yerleşik birleştirme ve bazı yinelenenlerin orada neden hiç çıkmadığı."
+  },
+  "hide-photos-iphone": {
+   "slug": "iphone-fotograf-gizleme",
+   "title": "iPhone Fotoğraf Gizleme: Gizli Albüm mü, Kasa mı?",
+   "desc": "iPhone fotoğraf gizleme: Gizli albüm ve Face ID ile nasıl yapılır, neyi korumaz ve ne zaman kendi PIN’i olan ayrı bir kasa daha mantıklıdır?",
+   "h1": "iPhone fotoğraf gizleme",
+   "card": "Gizli albüm, nasıl kilitlendiği ve ne zaman kendi PIN’i olan ayrı bir kasanın daha uygun olduğu."
+  },
+  "live-photo-to-still": {
+   "slug": "live-fotografi-normale-cevirme",
+   "title": "Live Fotoğrafı Normale Çevirme (iPhone)",
+   "desc": "iPhone’da Live Photo’yu normal fotoğrafa çevirin. Live’ı kapatmak neden yer açmaz ve çok sayıda Live Photo tek seferde nasıl dönüştürülür, öğrenin.",
+   "h1": "Live fotoğrafı normale çevirme",
+   "card": "Live’ı tek fotoğraf için kapatın ya da yeri gerçekten geri almak için çoğunu birden dönüştürün."
+  }
+ }
+}

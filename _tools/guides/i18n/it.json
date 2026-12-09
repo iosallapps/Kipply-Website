@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "Vai al contenuto",
+  "updated": "Aggiornato",
+  "date": "9 dicembre 2026",
+  "cta_h2": "Riprenditi il tuo <em>spazio.</em>",
+  "cta_lede": "Kipply è un’app di pulizia per iPhone e iPad. Si scarica gratis e le tue foto vengono controllate sul tuo dispositivo.",
+  "download": "Scarica su App Store",
+  "more_guides": "Altre guide",
+  "read_guide": "Leggi la guida",
+  "crumb_guides": "Guide",
+  "crumb_aria": "Percorso di navigazione",
+  "langs_label": "Disponibile anche in",
+  "langs_aria": "Lingue",
+  "og_alt": "L’app di pulizia Kipply su un iPhone."
+ },
+ "chrome": {
+  "Features": "Funzioni",
+  "Privacy": "Privacy",
+  "FAQ": "FAQ",
+  "Guides": "Guide",
+  "Support": "Assistenza",
+  "Download": "Scarica",
+  "Kipply home": "Home di Kipply",
+  "Primary": "Principale",
+  "Open menu": "Apri il menu",
+  "Close menu": "Chiudi il menu",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "App di pulizia per iPhone e iPad: foto duplicate, video pesanti e disordine, ripuliti direttamente sul tuo dispositivo.",
+  "Legal": "Note legali",
+  "Privacy Policy": "Informativa sulla privacy",
+  "Terms of Service": "Termini di servizio",
+  "Help Center": "Centro assistenza",
+  "More apps by Visto Apps": "Altre app di Visto Apps",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, il marchio di Darius Cirjan",
+  "Made by": "Creata da"
+ },
+ "index": {
+  "title": "Guide di pulizia per iPhone: spazio, foto, contatti",
+  "desc": "Guide passo passo per liberare spazio su iPhone: elimina le foto duplicate, comprimi i video, unisci i contatti, nascondi foto e trasforma Live Photo.",
+  "h1": "Guide di pulizia per iPhone",
+  "lede": "Risposte semplici, passo per passo, ai problemi di spazio e di disordine che le persone cercano di più. Ogni guida parte da ciò che iOS sa già fare gratis, poi mostra il modo più veloce con Kipply quando c’è."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "memoria-iphone-piena",
+   "title": "Memoria dell’iPhone piena: cosa fare, passo per passo",
+   "desc": "Memoria dell’iPhone piena? Scopri cosa sono Dati di sistema, perché più spazio iCloud non basta e come recuperare spazio, anche dopo un aggiornamento.",
+   "h1": "Memoria dell’iPhone piena: cosa fare",
+   "card": "Cosa riempie un iPhone, cosa sono Dati di sistema e perché più spazio iCloud non libera il telefono."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "eliminare-foto-duplicate-iphone",
+   "title": "Come eliminare le foto duplicate su iPhone, passo passo",
+   "desc": "Usa l’album Duplicati di Foto per unire le copie esatte, poi elimina le foto simili, sfocate e i vecchi screenshot che restano.",
+   "h1": "Come eliminare le foto duplicate su iPhone",
+   "card": "L’album Duplicati gratuito di Foto e cosa fare con le foto quasi uguali che non vede."
+  },
+  "free-up-space-iphone": {
+   "slug": "liberare-spazio-iphone",
+   "title": "Come liberare spazio su iPhone (anche per aggiornare)",
+   "desc": "Come liberare spazio su iPhone con un ordine pratico: prima foto e video, poi messaggi, app e download, e cosa fare quando un aggiornamento non ci sta.",
+   "h1": "Come liberare spazio su iPhone",
+   "card": "Un ordine pratico d’attacco, più cosa fare quando un aggiornamento di iOS richiede più spazio."
+  },
+  "compress-video-iphone": {
+   "slug": "comprimere-video-iphone",
+   "title": "Come comprimere un video su iPhone (anche per l’email)",
+   "desc": "Ridurre le dimensioni di un video su iPhone senza perdere il momento: taglialo, registra più piccolo, comprimilo e invia i file grandi con Mail Drop.",
+   "h1": "Come comprimere un video su iPhone",
+   "card": "Riduci i filmati grandi che vuoi tenere e invia video pesanti via email senza errori di dimensione."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "unire-contatti-duplicati-iphone",
+   "title": "Unire i contatti duplicati su iPhone (se non compaiono)",
+   "desc": "Unire i contatti duplicati su iPhone con l’opzione integrata, e cosa fare quando non compare o non vede le schede con nomi diversi.",
+   "h1": "Come unire i contatti duplicati su iPhone",
+   "card": "L’unione integrata in Contatti, e perché alcuni duplicati non compaiono mai lì."
+  },
+  "hide-photos-iphone": {
+   "slug": "nascondere-foto-iphone",
+   "title": "Nascondere le foto su iPhone: album Nascosti o cassaforte",
+   "desc": "Nascondi le foto su iPhone con l’album Nascosti e Face ID, cosa non protegge e quando conviene una cassaforte separata con un PIN tutto suo.",
+   "h1": "Come nascondere le foto su iPhone",
+   "card": "L’album Nascosti, come è protetto e quando una cassaforte separata con un PIN tutto suo è più adatta."
+  },
+  "live-photo-to-still": {
+   "slug": "trasformare-live-photo-in-foto",
+   "title": "Trasformare Live Photo in foto: come fare su iPhone",
+   "desc": "Come trasformare una Live Photo in una foto normale su iPhone, perché disattivare Live non libera spazio e come convertirne molte insieme.",
+   "h1": "Come trasformare una Live Photo in una foto statica",
+   "card": "Disattiva Live per una foto o convertine molte insieme, per riavere davvero lo spazio."
+  }
+ }
+}

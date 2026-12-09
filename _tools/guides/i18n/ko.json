@@ -1,0 +1,94 @@
+{
+ "ui": {
+  "skip": "본문으로 건너뛰기",
+  "updated": "업데이트",
+  "date": "2026년 12월 9일",
+  "cta_h2": "저장 공간을 <em>되찾으세요.</em>",
+  "cta_lede": "Kipply는 iPhone과 iPad용 폰 클리너입니다. 무료로 다운로드할 수 있고, 사진은 기기 안에서 검사합니다.",
+  "download": "App Store에서 다운로드",
+  "more_guides": "다른 가이드",
+  "read_guide": "가이드 읽기",
+  "crumb_guides": "가이드",
+  "crumb_aria": "탐색 경로",
+  "langs_label": "다른 언어",
+  "langs_aria": "언어",
+  "og_alt": "iPhone에서 실행 중인 폰 클리너 앱 Kipply."
+ },
+ "chrome": {
+  "Features": "기능",
+  "Privacy": "개인정보 보호",
+  "FAQ": "자주 묻는 질문",
+  "Guides": "가이드",
+  "Support": "지원",
+  "Download": "다운로드",
+  "Kipply home": "Kipply 홈",
+  "Primary": "기본 메뉴",
+  "Open menu": "메뉴 열기",
+  "Close menu": "메뉴 닫기",
+  "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "iPhone과 iPad용 폰 클리너: 중복 사진, 큰 동영상, 불필요한 파일을 기기 안에서 정리합니다.",
+  "Legal": "법적 고지",
+  "Privacy Policy": "개인정보 처리방침",
+  "Terms of Service": "이용 약관",
+  "Help Center": "고객 센터",
+  "More apps by Visto Apps": "Visto Apps의 다른 앱",
+  "&copy; 2026 Visto Apps, the brand of Darius Cirjan": "&copy; 2026 Visto Apps, Darius Cirjan의 브랜드",
+  "Made by": "개발"
+ },
+ "index": {
+  "title": "아이폰 정리 가이드: 저장 공간, 사진, 연락처",
+  "desc": "아이폰 저장 공간 확보 방법을 단계별로 안내합니다. 중복 사진 삭제, 동영상 압축, 연락처 병합, 사진 숨기기, Live Photo를 일반 사진으로 바꾸는 방법까지.",
+  "h1": "아이폰 정리 가이드",
+  "lede": "저장 공간 부족과 어수선한 사진 보관함처럼 가장 많이 검색하는 문제에 단계별로 답합니다. 각 가이드는 iOS가 무료로 할 수 있는 방법을 먼저 알려드리고, 더 빠른 Kipply 방법이 있으면 이어서 소개합니다."
+ },
+ "guides": {
+  "iphone-storage-full": {
+   "slug": "iphone-storage-full",
+   "title": "아이폰 저장공간 부족, 해결 방법 단계별 안내",
+   "desc": "아이폰 저장공간 부족이나 용량 부족이 생기는 이유, 시스템 데이터의 정체, iCloud를 늘려도 해결되지 않는 이유, 업데이트 후에도 공간을 되찾는 방법을 알려드립니다.",
+   "h1": "아이폰 저장공간 부족할 때 해결 방법",
+   "card": "아이폰 저장 공간을 차지하는 것, 시스템 데이터의 정체, iCloud를 늘려도 본체 공간이 늘지 않는 이유."
+  },
+  "delete-duplicate-photos-iphone": {
+   "slug": "delete-duplicate-photos-iphone",
+   "title": "아이폰 중복 사진 삭제하는 방법",
+   "desc": "사진 앱의 무료 ‘중복된 항목’으로 같은 사진을 병합하고, 남은 비슷한 사진, 흐릿한 사진, 오래된 스크린샷까지 중복 사진 정리하는 방법을 알려드립니다.",
+   "h1": "아이폰 중복 사진 삭제하는 방법",
+   "card": "사진 앱의 무료 ‘중복된 항목’과, 거기서 찾지 못하는 비슷한 사진을 정리하는 방법."
+  },
+  "free-up-space-iphone": {
+   "slug": "free-up-space-iphone",
+   "title": "아이폰 용량 확보 방법 (업데이트 공간 포함)",
+   "desc": "아이폰 용량 확보를 위한 실용적인 순서입니다. 사진과 비디오부터 메시지, 앱, 다운로드까지 정리하고, 업데이트 공간이 모자랄 때의 방법도 알려드립니다.",
+   "h1": "아이폰 용량 확보하는 방법",
+   "card": "효과가 큰 순서대로 정리하는 방법과, iOS 업데이트에 공간이 더 필요할 때의 해결책."
+  },
+  "compress-video-iphone": {
+   "slug": "compress-video-iphone",
+   "title": "아이폰 동영상 용량 줄이기 (메일 전송용 포함)",
+   "desc": "아이폰 동영상 용량 줄이기: 트림, 다음부터 작게 촬영, 압축, 메일로 큰 동영상을 보내는 Mail Drop까지 동영상 압축 방법을 알려드립니다.",
+   "h1": "아이폰 동영상 용량 줄이는 방법",
+   "card": "보관하고 싶은 큰 동영상을 줄이고, 용량 오류 없이 큰 동영상을 메일로 보내는 방법."
+  },
+  "merge-duplicate-contacts-iphone": {
+   "slug": "merge-duplicate-contacts-iphone",
+   "title": "아이폰 연락처 중복 합치기 (안 보일 때도)",
+   "desc": "‘중복된 항목 보기’로 아이폰 연락처 중복을 합치는 방법과, 목록에 나타나지 않거나 이름이 다른 카드를 병합할 수 없을 때의 해결책을 알려드립니다.",
+   "h1": "아이폰 연락처 중복 합치는 방법",
+   "card": "연락처 앱에 내장된 병합 기능과, 일부 중복이 거기에 나타나지 않는 이유."
+  },
+  "hide-photos-iphone": {
+   "slug": "hide-photos-iphone",
+   "title": "아이폰 사진 숨기기 (가려진 항목과 보관함)",
+   "desc": "‘가려진 항목’ 앨범과 Face ID로 아이폰 사진 숨기기와 잠금을 설정하는 방법, 그 한계, 별도 PIN이 있는 보관함이 필요한 경우를 알려드립니다.",
+   "h1": "아이폰 사진 숨기는 방법",
+   "card": "‘가려진 항목’ 앨범의 잠금 방식과, 별도 PIN이 있는 보관함이 더 알맞은 경우."
+  },
+  "live-photo-to-still": {
+   "slug": "live-photo-to-still",
+   "title": "라이브 포토를 일반 사진으로 바꾸는 방법",
+   "desc": "라이브 포토를 일반 사진으로 만드는 방법, Live를 꺼도 용량이 줄지 않는 이유, 여러 장을 한꺼번에 변환해 저장 공간을 확보하는 방법을 알려드립니다.",
+   "h1": "라이브 포토를 일반 사진으로 바꾸는 방법",
+   "card": "사진 한 장은 Live를 끄고, 여러 장은 한꺼번에 변환해 실제로 공간을 되찾는 방법."
+  }
+ }
+}
