@@ -56,4 +56,52 @@
     <xhtml:link rel="alternate" hreflang="ro" href="https://kipplyapp.com/ro/terms.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/terms.html"/>
   </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/iphone-storage-full/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/iphone-storage-full/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/iphone-storage-full/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/delete-duplicate-photos-iphone/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/delete-duplicate-photos-iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/delete-duplicate-photos-iphone/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/free-up-space-iphone/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/free-up-space-iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/free-up-space-iphone/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/compress-video-iphone/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/compress-video-iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/compress-video-iphone/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/merge-duplicate-contacts-iphone/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/merge-duplicate-contacts-iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/merge-duplicate-contacts-iphone/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/hide-photos-iphone/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/hide-photos-iphone/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/hide-photos-iphone/"/>
+  </url>
+  <url>
+    <loc>https://kipplyapp.com/guides/live-photo-to-still/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kipplyapp.com/guides/live-photo-to-still/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kipplyapp.com/guides/live-photo-to-still/"/>
+  </url>
 </urlset>

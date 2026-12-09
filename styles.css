@@ -247,6 +247,7 @@ h1 em, h2 em {
 .legal-page hr, .legal-rule { margin: 40px 0; border: 0; border-top: 1px solid var(--divider); }
 .legal-toc { margin: 18px 0 8px; padding: 20px 24px; border-radius: 20px; background: var(--glass); border: 1px solid var(--glass-line); }
 .legal-toc ol { padding-left: 1.4em; columns: 2; column-gap: 32px; list-style: decimal; }
+.legal-page .legal-toc ol { margin-bottom: 0; }
 .legal-page .legal-toc li { margin: 0 0 6px; break-inside: avoid; }
 .legal-page .legal-toc a { color: var(--text-2); text-decoration: none; }
 .legal-page .legal-toc a:hover { color: var(--text); text-decoration: underline; }
@@ -258,6 +259,37 @@ h1 em, h2 em {
 .legal-table tbody th { color: var(--text); font-weight: 600; min-width: 140px; }
 .legal-table tbody tr:last-child > * { border-bottom: 0; }
 .legal-table small { color: var(--text-3); font-weight: 400; }
+
+/* ---------- guides ---------- */
+.legal-page .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 20px; padding: 0; list-style: none; font-size: 14px; color: var(--text-3); }
+.legal-page .crumbs li { margin: 0; }
+.legal-page .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--text-3); }
+.legal-page .crumbs a { color: var(--text-2); text-decoration: none; }
+.legal-page .crumbs a:hover { color: var(--text); text-decoration: underline; }
+.legal-page .guide-answer { margin: 22px 0 8px; padding: 18px 22px; border-radius: 20px; font-size: 17px; line-height: 1.6; color: var(--text); background: color-mix(in srgb, var(--c1) 12%, rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c1) 38%, var(--glass-line)); }
+.legal-page ol.guide-steps { counter-reset: step; display: grid; gap: 10px; margin: 18px 0 22px; padding: 0; list-style: none; }
+.legal-page .guide-steps > li { counter-increment: step; position: relative; margin: 0; padding: 14px 18px 14px 58px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--glass-line); }
+.legal-page .guide-steps > li::before { content: counter(step); position: absolute; left: 16px; top: 14px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 14px; font-weight: 700; color: var(--on-c1); background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 55%, white), var(--c1)); }
+.legal-page .guide-steps h3 { margin: 2px 0 4px; font-size: 17px; }
+.legal-page .guide-steps p { margin: 0; }
+.legal-page .guide-note { margin: 0 0 18px; padding: 16px 20px; border-radius: 18px; background: color-mix(in srgb, var(--c3) 9%, rgba(255,255,255,.03)); border: 1px solid color-mix(in srgb, var(--c3) 32%, transparent); }
+.legal-page .guide-note p { margin: 0; }
+.legal-page .guide-cta { margin: 44px 0 8px; padding: 36px 28px; }
+.legal-page .guide-cta h2 { margin: 0 0 12px; padding-top: 0; border-top: 0; font-size: clamp(30px, 3.4vw, 40px); }
+.legal-page .guide-cta .lede { margin: 0 auto 24px; }
+.legal-page .guide-cta a.btn { color: var(--on-c1); text-decoration: none; }
+.legal-page .faq-list { margin: 8px 0 0; }
+.guide-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
+.guide-card { display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; border-radius: 22px; transition: transform .2s var(--ease), border-color .2s; }
+.guide-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c1) 55%, var(--glass-line)); }
+.guide-card h3 { font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.guide-card p { font-size: 15px; line-height: 1.5; color: var(--text-2); }
+.guide-card .more { margin-top: auto; padding-top: 6px; font-size: 14.5px; font-weight: 600; color: color-mix(in srgb, var(--c3) 70%, white); }
+.legal-page .guide-cards { margin: 18px 0 8px; }
+.legal-page .guide-card { color: var(--text); text-decoration: none; }
+.legal-page .guide-card h2, .legal-page .guide-card h3 { margin: 0; padding: 0; border: 0; font-family: var(--sans); font-size: 18px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+.legal-page .guide-card p { margin: 0; }
+.section .guide-cards + .privacy-link { margin-top: 26px; }
 
 /* ---------- footer ---------- */
 .site-footer { position: relative; margin-top: 20px; background: rgba(2, 8, 22, .6); border-top: 1px solid rgba(255,255,255,.08); }
@@ -325,6 +357,10 @@ h1 em, h2 em {
   .grid-cards { grid-template-columns: 1fr; }
   .cta-card { padding: 40px 20px 44px; border-radius: 24px; }
   .legal-page { padding: 28px 20px 34px; }
+  .legal-page .faq-list { margin-left: 0; margin-right: 0; }
+  .legal-page .guide-steps > li { padding-left: 52px; }
+  .legal-page .guide-steps > li::before { left: 12px; }
+  .legal-page .guide-cta { padding: 30px 18px; margin-left: 0; margin-right: 0; }
   .legal-toc ol { columns: 1; }
   .legal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .legal-table, .legal-table tbody, .legal-table tr, .legal-table th, .legal-table td { display: block; width: 100%; }
@@ -336,7 +372,7 @@ h1 em, h2 em {
   /* text sits 28 px from the screen edge, like vistoapps.com */
   .hero > .container, .section > .container, .footer-grid, .footer-bottom { padding-left: 28px; padding-right: 28px; }
   .site-footer > .container { padding-left: 0; padding-right: 0; }
-  .grid-cards, .faq-list, .privacy-card, .stats-sheet { margin-left: -12px; margin-right: -12px; width: auto; }
+  .grid-cards, .faq-list, .privacy-card, .stats-sheet, .section .guide-cards { margin-left: -12px; margin-right: -12px; width: auto; }
   .legal-wrap { padding-left: 16px; padding-right: 16px; }
   .cta-card { margin-left: -12px; margin-right: -12px; }
 }

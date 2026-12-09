@@ -1,13 +1,14 @@
 // Lighthouse-style basics by hand: requests (hosts, sizes, failures), console errors,
 // cumulative layout shift, and axe-core accessibility violations, per page and theme.
-//   AXE=/path/to/axe.min.js node _tools/audit.mjs > .redesign-preview/checks/audit.txt
+//   AXE=/path/to/axe.min.js [PUPPETEER_FROM=dir] [PAGES=index.html,guides/] node _tools/audit.mjs > .redesign-preview/checks/audit.txt
 import { createRequire } from 'node:module';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const require = createRequire(path.join(process.env.HOME, 'Developer/ASO/Pdfino/3-pipeline/'));
+// any folder whose node_modules has puppeteer-core
+const require = createRequire(path.join(process.env.PUPPETEER_FROM || path.join(process.env.HOME, 'Developer/ASO/Pdfino/3-pipeline'), '/'));
 const puppeteer = require('puppeteer-core');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -25,7 +26,9 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true });
 
-for (const name of ['index', 'terms', 'privacy', 'support']) {
+const PAGES = process.env.PAGES ? process.env.PAGES.split(',')
+    : ['index.html', 'terms.html', 'privacy.html', 'support.html', 'guides/', ...fs.readdirSync(path.join(SITE, 'guides'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `guides/${d.name}/`)];
+for (const name of PAGES) {
     for (const [width, theme] of [[390, 'light'], [1440, 'light'], [390, 'dark'], [1440, 'dark']]) {
         const page = await browser.newPage();
         const requests = [];
@@ -40,7 +43,7 @@ for (const name of ['index', 'terms', 'privacy', 'support']) {
             window.__cls = 0;
             new PerformanceObserver((list) => { for (const e of list.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true });
         });
-        await page.goto(`${base}/${name}.html`, { waitUntil: 'networkidle0' });
+        await page.goto(`${base}/${name}`, { waitUntil: 'networkidle0' });
         // scroll through so lazy images load and any shift they cause is counted
         await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); } window.scrollTo(0, 0); });
         await new Promise((r) => setTimeout(r, 400));
@@ -50,14 +53,14 @@ for (const name of ['index', 'terms', 'privacy', 'support']) {
         const external = requests.filter((r) => !r.url.startsWith(base));
         const bytes = requests.reduce((s, r) => s + r.size, 0);
         const failed = requests.filter((r) => r.status >= 400);
-        console.log(`\n== ${name}.html ${width}px ${theme}`);
+        console.log(`\n== ${name} ${width}px ${theme}`);
         console.log(`requests: ${requests.length} (${(bytes / 1024).toFixed(0)} KB transferred), external: ${external.length}, failed: ${failed.length}, console/page errors: ${errors.length}, CLS: ${cls.toFixed(4)}`);
         for (const e of errors) console.log(`  ${e}`);
         for (const f of failed) console.log(`  ${f.status} ${f.url}`);
         for (const x of external) console.log(`  external: ${x.url}`);
         if (axe.length === 0) console.log('axe: 0 violations');
         for (const v of axe) console.log(`axe ${v.impact}: ${v.id} (${v.help}) -> ${v.nodes.join(' | ')}`);
-        if (name === 'index' && width === 1440 && theme === 'light') {
+        if (name === 'index.html' && width === 1440 && theme === 'light') {
             for (const r of requests) console.log(`  ${String(r.size).padStart(7)}  ${r.url.replace(base + '/', '')}`);
         }
         await page.close();

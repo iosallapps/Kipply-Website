@@ -2,7 +2,7 @@
 
 > Kipply is a free phone cleaner for iPhone and iPad that deletes photos and videos you no longer need, by Visto Apps (https://vistoapps.com).
 
-You go through your camera roll one item at a time: swipe left to delete, right to keep, up to skip. Smart Clean scans the library on the device and groups exact duplicates, similar photos, similar videos, similar screenshots, and all videos and screenshots. Deleted items wait in the Deleted tab until you confirm, then move to Recently Deleted in the Photos app, where iOS keeps them for 30 days. Kipply works only on the Photos library: it does not clean caches, app data, system storage or contacts. Photos and videos never leave the device and there is no account. Requires iOS 17 or later.
+Kipply finds and clears what fills an iPhone. Smart Clean scans the Photos library on the device (perceptual hashing and Apple's Vision framework) and groups exact duplicates, similar photos, similar videos, similar screenshots, and all videos and screenshots, marking one photo to keep in each group. Swipe review goes through the library one item at a time: left to delete, right to keep. The Cleaner tab adds a Storage overview, Live Photos to still photos (keeping date, location, favorite and albums), Compress Videos (HEVC re-encode), Duplicate Contacts (merges cards with the same name and a shared number or email; cards with different names or in different accounts are only listed for review) and a Private Vault locked with Face ID, Touch ID or its own PIN. Deleted items wait in the Deleted tab until you confirm, then move to Recently Deleted in the Photos app, where iOS keeps them for 30 days. Kipply cannot clear caches, other apps' data or system storage. Photos, videos and contacts are processed on the device, there is no account, and the vault is stored inside the app (included in device backups, not synced).
 
 Free to download and use, with 25 swipes a day, a limit on deleting many items at once, and ads. Kipply Pro (weekly or monthly auto-renewing subscription) removes the limits and the ads.
 
@@ -16,4 +16,14 @@ Free to download and use, with 25 swipes a day, a limit on deleting many items a
 - [Terms of Use](https://kipplyapp.com/terms.html)
 - [Termeni de utilizare](https://kipplyapp.com/ro/terms.html)
 - [App Store](https://apps.apple.com/app/id6756061280)
+
+## Guides (English)
+- [iPhone cleaning guides](https://kipplyapp.com/guides/)
+- [iPhone storage full: what to do](https://kipplyapp.com/guides/iphone-storage-full/): System Data, iCloud vs iPhone storage, storage full after an update
+- [How to delete duplicate photos on iPhone](https://kipplyapp.com/guides/delete-duplicate-photos-iphone/): the free Duplicates collection in Photos, then similar and blurry photos
+- [How to free up space on iPhone](https://kipplyapp.com/guides/free-up-space-iphone/): photos, messages, apps, and space for an iOS update
+- [How to compress a video on iPhone](https://kipplyapp.com/guides/compress-video-iphone/): trimming, camera settings, Mail Drop for email
+- [How to merge duplicate contacts on iPhone](https://kipplyapp.com/guides/merge-duplicate-contacts-iphone/): View Duplicates in Contacts and why duplicates may not show
+- [How to hide photos on iPhone](https://kipplyapp.com/guides/hide-photos-iphone/): the Hidden album vs a vault with its own PIN
+- [How to turn a Live Photo into a still photo](https://kipplyapp.com/guides/live-photo-to-still/): one photo, a still copy, or many at once
 - [More apps by Visto Apps](https://vistoapps.com/apps.html)

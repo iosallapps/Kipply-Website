@@ -7,8 +7,12 @@ The English pages in the site root are the source. This script
   2. generates the real Romanian pages in ro/ (index, support, privacy, terms) from the
      English body (text nodes through RO_TEXT), _tools/ro_support_body.html and the
      Romanian legal fragments (visto-apps/tools/legal/adapters/fragments.py),
-  3. rewrites sitemap.xml and robots.txt.
-Re-run after every edit of an English page.
+  3. builds the English-only guides in guides/ from _tools/guides/<slug>.html (body
+     fragments) with the site header and footer cut from index.html, their JSON-LD
+     (Article, BreadcrumbList, FAQPage from the visible FAQ, HowTo from the visible
+     <ol class="guide-steps" data-howto>) and the guides index,
+  4. rewrites sitemap.xml and robots.txt.
+Re-run after every edit of an English page or a guide fragment.
 """
 import html
 import json
@@ -19,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261116s"
+ASSET_V = "20261209g"
 LASTMOD = "2026-11-15"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
@@ -32,12 +36,12 @@ PAGES = {
         "path": {"en": "/", "ro": "/ro/"},
         "title": {"en": "Kipply: Phone Cleaner, Delete Duplicate Photos", "ro": "Kipply: Curățare Poze Telefon, Șterge Duplicate"},
         "desc": {
-            "en": "Free phone cleaner for iPhone. Swipe to delete duplicate and similar photos, screenshots and videos and free up storage. Photos never leave your device.",
-            "ro": "Curățare gratuită a pozelor pe iPhone. Glisezi ca să ștergi duplicate, poze similare, capturi de ecran și clipuri video și faci spațiu. Pozele rămân pe telefon.",
+            "en": "Phone cleaner for iPhone: find duplicate and similar photos, shrink big videos, merge duplicate contacts and free up storage, all on your device.",
+            "ro": "Kipply curăță telefonul: găsește poze duplicate și similare, micșorează clipurile mari, unește contactele duplicate și eliberează spațiu, direct pe iPhone.",
         },
         "og_desc": {
-            "en": "Swipe left to delete, right to keep. Smart Clean finds duplicates, similar shots and screenshots on your device. Your photos never leave your iPhone.",
-            "ro": "Glisezi la stânga ca să ștergi, la dreapta ca să păstrezi. Curățarea inteligentă găsește duplicate, poze similare și capturi de ecran. Pozele nu părăsesc iPhone-ul.",
+            "en": "Free up storage on your iPhone. Kipply finds duplicate photos, similar shots and screenshots, compresses big videos and merges duplicate contacts, on your device.",
+            "ro": "Eliberează spațiu pe iPhone. Kipply găsește poze duplicate, poze similare și capturi de ecran, comprimă clipurile mari și unește contactele duplicate, pe dispozitiv.",
         },
     },
     "support": {
@@ -75,8 +79,8 @@ OG_ALT = {
     "ro": "Ecranul principal Kipply pe un iPhone, lângă textul Curăță-ți galeria prin glisare.",
 }
 APP_DESC = {
-    "en": "Free phone cleaner for iPhone and iPad. Swipe left to delete, right to keep. Smart Clean finds duplicate photos, similar shots, screenshots and videos on your device.",
-    "ro": "Aplicație gratuită de curățare a pozelor pentru iPhone și iPad. Glisezi la stânga ca să ștergi, la dreapta ca să păstrezi. Curățarea inteligentă găsește duplicate, poze similare, capturi de ecran și clipuri video pe dispozitiv.",
+    "en": "Phone cleaner for iPhone and iPad. Finds duplicate and similar photos, screenshots and big videos, turns Live Photos into stills, compresses videos, merges duplicate contacts and keeps private photos in a Face ID vault, all on your device.",
+    "ro": "Aplicație de curățare pentru iPhone și iPad. Găsește poze duplicate și similare, capturi de ecran și clipuri mari, transformă Live Photos în poze statice, comprimă clipuri, unește contactele duplicate și păstrează pozele private într-un seif cu Face ID, totul pe dispozitiv.",
 }
 
 RO_TEXT = {
@@ -188,6 +192,8 @@ RO_TEXT = {
     "After that they are gone for good, so back up anything you want to keep first.": "După aceea dispar definitiv, așa că salvează mai întâi ce vrei să păstrezi.",
     "Does Kipply clean caches, app data or system storage?": "Curăță Kipply memoria cache, datele aplicațiilor sau spațiul de sistem?",
     "No. Kipply works only on the photos and videos in your Photos library.": "Nu. Kipply lucrează doar cu pozele și clipurile video din biblioteca ta Fotografii.",
+    "No. iOS does not let any app clear caches, other apps' data or system storage. Kipply works on your Photos library and, if you allow it, your contacts.": "Nu. iOS nu permite niciunei aplicații să șteargă memoria cache, datele altor aplicații sau spațiul de sistem. Kipply lucrează cu biblioteca Fotografii și, dacă îi permiți, cu contactele tale.",
+    "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device.": "Curățare pentru iPhone și iPad: poze duplicate, clipuri mari și dezordine, curățate direct pe dispozitiv.",
     "Which devices does Kipply support?": "Ce dispozitive suportă Kipply?",
     "Does Kipply work offline?": "Merge Kipply fără internet?",
     "Yes, for photos and videos stored on your device. Swiping, scanning and deleting work without an internet connection. You need a connection to load photos stored only in iCloud, to buy or restore Kipply Pro, and for ads to load.": "Da, pentru pozele și clipurile stocate pe dispozitiv. Glisarea, scanarea și ștergerea merg fără conexiune la internet. Ai nevoie de conexiune ca să încarci pozele stocate doar în iCloud, ca să cumperi sau să restaurezi Kipply Pro și ca să se încarce reclamele.",
@@ -285,8 +291,18 @@ def head_for(page, lang, body_html):
         graph.append({"@type": "WebPage", "@id": url + "#page", "url": url, "name": title, "inLanguage": lang,
                       "isPartOf": {"@id": BASE + "/#site"}, "publisher": {"@id": "https://vistoapps.com/#org"}})
         graph += [org, site]
+    alternates = [("en", lang_url(page, "en")), ("ro", lang_url(page, "ro")), ("x-default", lang_url(page, "en"))]
+    return render_head(title, desc, og_desc, url, alternates, lang, OG_ALT[lang], pre, graph)
+
+
+def render_head(title, desc, og_desc, url, alternates, lang, og_alt, pre, graph, og_type="website"):
+    """The one <head> template of the site, for the home, legal, support and guide pages."""
     ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1).replace("</", "<\\/")
     pre_html = "\n    ".join(pre)
+    alt_html = "\n    ".join(f'<link rel="alternate" hreflang="{h}" href="{u}">' for h, u in alternates)
+    locales = [f'<meta property="og:locale" content="{LOCALE[lang]}">']
+    locales += [f'<meta property="og:locale:alternate" content="{LOCALE[h]}">' for h, _ in alternates if h in LOCALE and h != lang]
+    locale_html = "\n    ".join(locales)
 
     return f"""<head>
     <meta charset="UTF-8">
@@ -297,12 +313,10 @@ def head_for(page, lang, body_html):
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#153464" data-scrolled="#050b1c">
     <link rel="canonical" href="{url}">
-    <link rel="alternate" hreflang="en" href="{lang_url(page, 'en')}">
-    <link rel="alternate" hreflang="ro" href="{lang_url(page, 'ro')}">
-    <link rel="alternate" hreflang="x-default" href="{lang_url(page, 'en')}">
+    {alt_html}
 
     <!-- Social -->
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{og_type}">
     <meta property="og:site_name" content="Kipply">
     <meta property="og:url" content="{url}">
     <meta property="og:title" content="{esc(title)}">
@@ -310,9 +324,8 @@ def head_for(page, lang, body_html):
     <meta property="og:image" content="{BASE}/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="{esc(OG_ALT[lang])}">
-    <meta property="og:locale" content="{LOCALE[lang]}">
-    <meta property="og:locale:alternate" content="{LOCALE[other]}">
+    <meta property="og:image:alt" content="{esc(og_alt)}">
+    {locale_html}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{esc(title)}">
     <meta name="twitter:description" content="{esc(og_desc)}">
@@ -352,7 +365,21 @@ def patch_en_body(doc, page):
         doc = doc.replace(anchor, anchor + '\n                        <li><a href="https://vistoapps.com/apps.html">More apps by Visto Apps</a></li>', 1)
     doc = doc.replace("Photo and video cleaner for iPhone and iPad\n                    </p>", "Phone cleaner for photos and videos on iPhone and iPad\n                    </p>")
     doc = doc.replace('alt="The Kipply Home tab on an iPhone:', 'alt="The Kipply phone cleaner Home tab on an iPhone:')
+    doc = doc.replace("<p>Photo and video cleaner for iPhone and iPad. Swipe to delete, on your device.</p>", f"<p>{FOOTER_BLURB}</p>")
+    doc = doc.replace("No. Kipply works only on the photos and videos in your Photos library.", "No. iOS does not let any app clear caches, other apps' data or system storage. Kipply works on your Photos library and, if you allow it, your contacts.")
+    # Guides: English only, so a link in the header menu and the footer of the English pages
+    if 'href="/guides/">Guides</a>' not in doc:
+        doc = re.sub(r'(<li><a href="[^"]*#faq">FAQ</a></li>)', r'\1\n                        <li><a href="/guides/">Guides</a></li>', doc)
     return doc
+
+
+FOOTER_BLURB = "Phone cleaner for iPhone and iPad: duplicate photos, big videos and clutter, cleaned up on your device."
+
+
+def strip_guides(doc):
+    """The guides exist in English only: the Romanian pages carry no link to them."""
+    doc = re.sub(r'\n\s*<li><a href="/guides/[^"]*">[^<]*</a></li>', "", doc)
+    return re.sub(r"<!--guides:start-->.*?<!--guides:end-->\n\s*", "", doc, flags=re.S)
 
 
 def translate_body(doc):
@@ -398,12 +425,16 @@ def ro_paths(doc):
 def build_page(page):
     src_path = ROOT / f"{page}.html"
     en = patch_en_body(src_path.read_text(), page)
+    if page == "index":
+        en = re.sub(r"<!--guides:start-->.*?<!--guides:end-->\n\s*", "", en, flags=re.S)
+        anchor = "<!-- ======================= FAQ ======================= -->"
+        en = en.replace(anchor, home_guides_section() + "\n\n        " + anchor, 1)
     m = re.search(r"<head>.*?</head>", en, re.S)
     en = en[:m.start()] + head_for(page, "en", en[m.end():]) + en[m.end():]
     en = re.sub(r'(<script src=")/?script\.js[^"]*"', rf'\1/script.js?v={ASSET_V}"', en)
     src_path.write_text(en)
 
-    ro = en.replace('<html lang="en">', '<html lang="ro">')
+    ro = strip_guides(en).replace('<html lang="en">', '<html lang="ro">')
     region = None
     if page == "support":
         a = ro.index("<h1>Support &amp; Help Center</h1>")
@@ -428,6 +459,220 @@ def build_page(page):
     return missing
 
 
+# ---------- guides (English only) ----------
+GUIDES_LASTMOD = "2026-12-09"
+GUIDES_INDEX = {
+    "title": "iPhone Cleaning Guides: Storage, Photos, Contacts",
+    "desc": "Step by step guides to free up iPhone storage: delete duplicate photos, compress videos, merge contacts, hide photos and turn Live Photos into stills.",
+    "h1": "iPhone cleaning guides",
+    "lede": "Plain, step by step answers to the storage and clutter problems people search for most. Each guide starts with what iOS can already do for free, then shows the faster way with Kipply when there is one.",
+}
+# order = order on the guides index and the home page
+GUIDES = {
+    "iphone-storage-full": {
+        "title": "iPhone Storage Full? What to Do, Step by Step",
+        "desc": "Why your iPhone says storage is full, what System Data is, why buying iCloud space does not fix it, and how to get space back, even after an update.",
+        "h1": "iPhone storage full: what to do",
+        "card": "What fills an iPhone, what System Data is, and why more iCloud space does not free the phone.",
+    },
+    "delete-duplicate-photos-iphone": {
+        "title": "How to Delete Duplicate Photos on iPhone",
+        "desc": "Use the free Duplicates album in Photos to merge exact copies, then clear the similar shots, blurry photos and old screenshots it leaves behind.",
+        "h1": "How to delete duplicate photos on iPhone",
+        "card": "The free Duplicates album in Photos, and what to do about near copies it does not catch.",
+    },
+    "free-up-space-iphone": {
+        "title": "How to Free Up Space on iPhone (and for an Update)",
+        "desc": "A practical order for freeing space on iPhone: photos and videos first, then messages, apps and downloads, plus what to do when an update will not fit.",
+        "h1": "How to free up space on iPhone",
+        "card": "A practical order of attack, plus what to do when an iOS update needs more room.",
+    },
+    "compress-video-iphone": {
+        "title": "How to Compress a Video on iPhone (and for Email)",
+        "desc": "Make a video smaller on iPhone without losing the moment: trim it, record smaller next time, compress it, and send big files by email with Mail Drop.",
+        "h1": "How to compress a video on iPhone",
+        "card": "Shrink big clips you want to keep, and send large videos by email without a size error.",
+    },
+    "merge-duplicate-contacts-iphone": {
+        "title": "Merge Duplicate Contacts on iPhone (Not Showing?)",
+        "desc": "Merge duplicate contacts on iPhone with the built-in Duplicates option, and what to do when it does not show up or misses cards with different names.",
+        "h1": "How to merge duplicate contacts on iPhone",
+        "card": "The built-in merge in Contacts, and why some duplicates never show up there.",
+    },
+    "hide-photos-iphone": {
+        "title": "How to Hide Photos on iPhone (Hidden Album vs Vault)",
+        "desc": "Hide photos on iPhone with the Hidden album and Face ID, what it does not protect against, and when a separate vault with its own PIN makes sense.",
+        "h1": "How to hide photos on iPhone",
+        "card": "The Hidden album, how it is locked, and when a separate vault with its own PIN is the better fit.",
+    },
+    "live-photo-to-still": {
+        "title": "How to Turn a Live Photo Into a Still Photo",
+        "desc": "Turn a Live Photo into a normal still on iPhone, why switching Live off does not save space, and how to convert many Live Photos at once to free storage.",
+        "h1": "How to turn a Live Photo into a still photo",
+        "card": "Switch Live off for one photo, or convert many at once to actually get the space back.",
+    },
+}
+ORG = {"@type": "Organization", "@id": "https://vistoapps.com/#org", "name": "Visto Apps", "url": "https://vistoapps.com"}
+STORE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>'
+ARROW = '<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>'
+
+
+def guide_url(slug=None):
+    return f"{BASE}/guides/" + (f"{slug}/" if slug else "")
+
+
+def site_chrome(current):
+    """Header and footer of the built home page, with root-absolute links, no
+    language switch (the guides are English only) and the Guides link marked."""
+    home = (ROOT / "index.html").read_text()
+    parts = []
+    for name in ("header", "footer"):
+        block = home[home.index(f"<!-- @@{name} -->"):home.index(f"<!-- @@/{name} -->") + len(f"<!-- @@/{name} -->")]
+        block = re.sub(r'\s*<a class="lang-switch"[^>]*>[^<]*</a>', "", block)
+        block = re.sub(r'\b(href|src)="(?!https?:|mailto:|/|#)(?:\./)?([^"]*)"', r'\1="/\2"', block)
+        if name == "header":
+            block = block.replace('<a href="/guides/">Guides</a>', '<a href="/guides/" aria-current="page">Guides</a>' if current else '<a href="/guides/">Guides</a>')
+        parts.append(block)
+    return parts
+
+
+def howto_from_html(body, url, name_default):
+    """HowTo from the first visible <ol class="guide-steps" data-howto="...">."""
+    m = re.search(r'<ol class="guide-steps" data-howto="([^"]+)">(.*?)</ol>', body, re.S)
+    if not m:
+        return None
+    steps = []
+    for i, li in enumerate(re.findall(r"<li[^>]*>(.*?)</li>", m.group(2), re.S), 1):
+        h = re.search(r"<h3>(.*?)</h3>", li, re.S)
+        text = re.sub(r"<h3>.*?</h3>", "", li, flags=re.S)
+        clean = lambda x: html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", x))).strip()
+        steps.append({"@type": "HowToStep", "position": i, "name": clean(h.group(1)) if h else f"Step {i}", "text": clean(text)})
+    return {"@type": "HowTo", "@id": url + "#howto", "name": html.unescape(m.group(1)), "inLanguage": "en", "step": steps}
+
+
+def guide_cards(slugs, heading_level="h3"):
+    cards = []
+    for slug in slugs:
+        g = GUIDES[slug]
+        cards.append(f'<a class="glass guide-card" href="/guides/{slug}/"><{heading_level}>{esc(g["h1"])}</{heading_level}><p>{esc(g["card"])}</p><span class="more" aria-hidden="true">Read the guide</span></a>')
+    return '<div class="guide-cards">\n                    ' + "\n                    ".join(cards) + "\n                </div>"
+
+
+def guide_page(title, desc, url, crumbs, article_html, graph, current=True, og_type="article"):
+    header, footer = site_chrome(current)
+    assert len(title) <= 60, (title, len(title))
+    assert 100 <= len(desc) < 155, (title, len(desc))
+    pre = ['<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>',
+           '<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>']
+    crumb_items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
+    graph = graph + [{"@type": "BreadcrumbList", "itemListElement": crumb_items}, ORG]
+    head = render_head(title, desc, desc, url, [("en", url), ("x-default", url)], "en",
+                       "The Kipply phone cleaner app on an iPhone.", pre, graph, og_type)
+    crumb_html = "".join(
+        f'<li><a href="{u.replace(BASE, "")}">{esc(n)}</a></li>' if i < len(crumbs) - 1 else f'<li aria-current="page">{esc(n)}</li>'
+        for i, (n, u) in enumerate(crumbs))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+{head}
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    {header}
+
+    <main id="main">
+        <div class="container legal-wrap">
+        <article class="glass legal-page guide">
+            <nav class="crumbs" aria-label="Breadcrumb"><ol>{crumb_html}</ol></nav>
+{article_html}
+        </article>
+        </div>
+    </main>
+
+    {footer}
+
+    <script src="/script.js?v={ASSET_V}" defer></script>
+</body>
+</html>
+"""
+
+
+def build_guides():
+    src_dir = ROOT / "_tools" / "guides"
+    out_dir = ROOT / "guides"
+    slugs = list(GUIDES)
+    updated = 'Updated <time datetime="{d}">{h}</time>'.format(d=GUIDES_LASTMOD, h="December 9, 2026")
+    cta = f"""
+            <section class="cta-card guide-cta" aria-labelledby="cta-title">
+                <h2 id="cta-title">Get your <em>space back.</em></h2>
+                <p class="lede">Kipply is a phone cleaner for iPhone and iPad. Free to download, and your photos are checked on your device.</p>
+                <a class="btn btn-cta" href="{STORE}">
+                    {STORE_ICON}
+                    Download on the App Store
+                    {ARROW}
+                </a>
+            </section>"""
+    for i, slug in enumerate(slugs):
+        g = GUIDES[slug]
+        url = guide_url(slug)
+        body = (src_dir / f"{slug}.html").read_text().strip()
+        others = slugs[i + 1:] + slugs[:i]
+        more = f"""
+            <section aria-labelledby="more-title">
+                <h2 id="more-title">More guides</h2>
+                {guide_cards(others[:6])}
+            </section>"""
+        article = f"""            <h1>{esc(g["h1"])}</h1>
+            <p class="last-updated">{updated}</p>
+            {body}
+{cta}
+{more}"""
+        graph = [{"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "inLanguage": "en",
+                  "datePublished": GUIDES_LASTMOD, "dateModified": GUIDES_LASTMOD, "mainEntityOfPage": url,
+                  "image": BASE + "/og-image.png",
+                  "author": {"@id": "https://vistoapps.com/#org"}, "publisher": {"@id": "https://vistoapps.com/#org"},
+                  "about": {"@type": "MobileApplication", "@id": BASE + "/#app", "name": "Kipply", "url": BASE + "/",
+                            "operatingSystem": "iOS", "applicationCategory": "UtilitiesApplication", "installUrl": STORE}}]
+        howto = howto_from_html(body, url, g["h1"])
+        if howto:
+            graph.append(howto)
+        faq = faq_from_html(body)
+        if faq["mainEntity"]:
+            graph.append(faq)
+        crumbs = [("Kipply", BASE + "/"), ("Guides", guide_url()), (g["h1"], url)]
+        (out_dir / slug).mkdir(parents=True, exist_ok=True)
+        (out_dir / slug / "index.html").write_text(guide_page(g["title"], g["desc"], url, crumbs, article, graph))
+
+    gi = GUIDES_INDEX
+    url = guide_url()
+    article = f"""            <h1>{esc(gi["h1"])}</h1>
+            <p class="lede">{esc(gi["lede"])}</p>
+            {guide_cards(slugs, "h2")}
+{cta}"""
+    graph = [{"@type": "CollectionPage", "@id": url + "#page", "url": url, "name": gi["title"], "inLanguage": "en",
+              "isPartOf": {"@id": BASE + "/#site"}, "publisher": {"@id": "https://vistoapps.com/#org"},
+              "mainEntity": {"@type": "ItemList", "itemListElement": [
+                  {"@type": "ListItem", "position": i + 1, "url": guide_url(s), "name": GUIDES[s]["h1"]} for i, s in enumerate(slugs)]}}]
+    page = guide_page(gi["title"], gi["desc"], url, [("Kipply", BASE + "/"), ("Guides", url)], article, graph, og_type="website")
+    (out_dir / "index.html").write_text(page)
+
+
+def home_guides_section():
+    """The guides block on the English home page (stripped from /ro/)."""
+    return f"""<!--guides:start-->
+        <section class="section" id="guides" aria-labelledby="guides-title">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Guides</span>
+                    <h2 id="guides-title">Storage full? <em>Start here.</em></h2>
+                    <p class="lede">Step by step help for the most common iPhone clutter problems, with the free built-in fix first.</p>
+                </div>
+                {guide_cards(list(GUIDES))}
+                <a class="privacy-link" href="/guides/">All guides <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+            </div>
+        </section>
+        <!--guides:end-->"""
+
+
 def write_sitemap():
     rows = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -437,6 +682,10 @@ def write_sitemap():
                      f'    <xhtml:link rel="alternate" hreflang="en" href="{lang_url(page, "en")}"/>',
                      f'    <xhtml:link rel="alternate" hreflang="ro" href="{lang_url(page, "ro")}"/>',
                      f'    <xhtml:link rel="alternate" hreflang="x-default" href="{lang_url(page, "en")}"/>', "  </url>"]
+    for url in [guide_url()] + [guide_url(slug) for slug in GUIDES]:
+        rows += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{GUIDES_LASTMOD}</lastmod>",
+                 f'    <xhtml:link rel="alternate" hreflang="en" href="{url}"/>',
+                 f'    <xhtml:link rel="alternate" hreflang="x-default" href="{url}"/>', "  </url>"]
     rows.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(rows) + "\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
@@ -451,6 +700,7 @@ def main():
             print("UNTRANSLATED in", page)
             for s in sorted(set(missing)):
                 print("   ", repr(s[:100]))
+    build_guides()
     write_sitemap()
     print("done")
 
