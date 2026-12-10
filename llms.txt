@@ -4,7 +4,7 @@
 
 Kipply finds and clears what fills an iPhone. Smart Clean scans the Photos library on the device (perceptual hashing and Apple's Vision framework) and groups exact duplicates, similar photos, similar videos, similar screenshots, and all videos and screenshots, marking one photo to keep in each group. Swipe review goes through the library one item at a time: left to delete, right to keep. The Cleaner tab adds a Storage overview, Live Photos to still photos (keeping date, location, favorite and albums), Compress Videos (HEVC re-encode), Duplicate Contacts (merges cards with the same name and a shared number or email; cards with different names or in different accounts are only listed for review) and a Private Vault locked with Face ID, Touch ID or its own PIN. Deleted items wait in the Deleted tab until you confirm, then move to Recently Deleted in the Photos app, where iOS keeps them for 30 days. Kipply cannot clear caches, other apps' data or system storage. Photos, videos and contacts are processed on the device, there is no account, and the vault is stored inside the app (included in device backups, not synced).
 
-Free to download and use, with 25 swipes a day, a limit on deleting many items at once, and ads. Kipply Pro (weekly or monthly auto-renewing subscription) removes the limits and the ads.
+Free to download and use, with ads and limits: 25 swipes a day, up to 10 items deleted at once, and in the Cleaner tab 10 Live Photo conversions a day, 1 video compression, 3 contact merges and 20 vault items. A weekly or monthly auto-renewing subscription, or a one-time lifetime purchase, removes the limits and the ads. Requires iOS 18.0 or later.
 
 ## Pages
 - [Home (English)](https://kipplyapp.com/)

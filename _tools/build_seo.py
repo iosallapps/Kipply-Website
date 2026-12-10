@@ -26,11 +26,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261209h"
-LASTMOD = "2026-11-15"
+ASSET_V = "20261210a"
+LASTMOD = "2026-12-10"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
-SCREENS = ["home", "swipe", "smart", "deleted", "discover"]
+SCREENS = ["home", "swipe", "smart", "deleted", "cleaner"]
 # the one contact address already published on the site
 MAIL = re.search(r'mailto:([^"]+)"', (ROOT / "support.html").read_text()).group(1)
 
@@ -51,8 +51,8 @@ PAGES = {
         "path": {"en": "/support.html", "ro": "/ro/support.html"},
         "title": {"en": "Kipply Help Center: Phone Cleaner Support and FAQ", "ro": "Asistență Kipply: ajutor pentru curățarea pozelor"},
         "desc": {
-            "en": "Help for the Kipply phone cleaner: delete duplicate photos and videos, Kipply Pro, free trial, restore purchases, privacy choices and troubleshooting.",
-            "ro": "Ajutor pentru Kipply: șterge poze duplicate și clipuri video, Kipply Pro, perioada de probă, restaurarea achizițiilor și rezolvarea problemelor.",
+            "en": "Help for the Kipply phone cleaner: duplicate photos, the Cleaner tab, free limits, subscriptions and the free trial, restore purchases, privacy choices.",
+            "ro": "Ajutor pentru Kipply: poze duplicate, fila Curățare, limitele gratuite, abonamente și perioada de probă, restaurarea achizițiilor, confidențialitate.",
         },
         "crumb": {"en": "Support", "ro": "Asistență"},
     },
@@ -69,8 +69,8 @@ PAGES = {
         "path": {"en": "/terms.html", "ro": "/ro/terms.html"},
         "title": {"en": "Terms of Use: Kipply Phone Cleaner", "ro": "Termeni de utilizare: Kipply"},
         "desc": {
-            "en": "Kipply terms of use: what the photo cleaner does, the free version, Kipply Pro subscriptions, ads, and your responsibility when deleting photos.",
-            "ro": "Termenii de utilizare Kipply: ce face aplicația, versiunea gratuită, abonamentul Kipply Pro, reclamele și responsabilitatea ta când ștergi poze.",
+            "en": "Kipply terms of use: what the phone cleaner does, the free version, subscriptions and lifetime purchase, ads, and your responsibility when deleting.",
+            "ro": "Termenii de utilizare Kipply: ce face aplicația, versiunea gratuită, abonamentele și achiziția pe viață, reclamele și responsabilitatea ta când ștergi.",
         },
         "crumb": {"en": "Terms of Use", "ro": "Termeni de utilizare"},
     },
@@ -79,8 +79,8 @@ LOCALE = {"en": "en_US", "ro": "ro_RO", "de": "de_DE", "fr": "fr_FR", "es": "es_
           "ja": "ja_JP", "ko": "ko_KR", "nl": "nl_NL", "pl": "pl_PL", "tr": "tr_TR"}
 
 OG_ALT = {
-    "en": "The Kipply phone cleaner Home tab on an iPhone, beside the words Swipe your camera roll clean.",
-    "ro": "Ecranul principal Kipply pe un iPhone, lângă textul Curăță-ți galeria prin glisare.",
+    "en": "The Kipply phone cleaner Home tab on an iPhone, beside the words Free up space on your iPhone.",
+    "ro": "Ecranul principal Kipply pe un iPhone, lângă textul Eliberează spațiu pe iPhone.",
 }
 APP_DESC = {
     "en": "Phone cleaner for iPhone and iPad. Finds duplicate and similar photos, screenshots and big videos, turns Live Photos into stills, compresses videos, merges duplicate contacts and keeps private photos in a Face ID vault, all on your device.",
@@ -199,10 +199,17 @@ RO_TEXT = {
     "Below your storage, Home brings back a Memory of the Day, shows the photos you took on this date in past years and lets you browse your library month by month.": "Sub spațiul de stocare, ecranul Acasă îți aduce Amintirea zilei, îți arată pozele făcute în această zi în anii trecuți și te lasă să răsfoiești galeria lună de lună.",
     "One older photo, every day.": "O poză mai veche, în fiecare zi.",
     "Kipply showing an On This Date card and photos grouped by month.": "Kipply cu un card În această zi și poze grupate pe luni.",
+    "The Cleaner tab": "Fila Curățare",
+    "Also in Kipply": "Tot în Kipply",
+    "The Cleaner tab in Kipply: a Storage card with the phone's capacity and free space, and the Live Photos, Compress Videos, Duplicate Contacts and Private Vault tools.": "Fila Curățare din Kipply: cardul Stocare cu capacitatea telefonului și spațiul liber, plus instrumentele Live Photos, Comprimă videoclipurile, Contacte duplicate și Seif privat.",
+    "Library Insights": "Analiza bibliotecii",
+    "In Settings, counts your blurry photos, screenshots, Live Photos and photos without people, and takes you straight into a swipe session for any of them.": "Din Setări, numără pozele neclare, capturile de ecran, Live Photos și pozele fără oameni și te duce direct într-o sesiune de glisare pentru oricare dintre ele.",
+    "Siri and Control Center": "Siri și Centrul de control",
+    "Ask Siri to clean your photos or scan your library, or add the Free Up Space control to Control Center.": "Cere-i lui Siri să-ți curețe pozele sau să-ți scaneze biblioteca, ori adaugă controlul Eliberează spațiu în Centrul de control.",
     "Earn XP as you review your photos, level up and keep your daily streak going. Statistics show what you have freed, reviewed, kept and deleted.": "Primești XP pe măsură ce îți verifici pozele, urci în niveluri și îți ții seria zilnică. Statisticile arată ce ai eliberat, verificat, păstrat și șters.",
     "Levels and XP": "Niveluri și XP",
     "Every session counts toward the next level.": "Fiecare sesiune te apropie de nivelul următor.",
-    "Your daily streak, your level and your XP, as Kipply tracks them.": "Seria zilnică, nivelul și XP-ul tău, așa cum le ține Kipply.",
+    "Your daily streak, your level and what you have reviewed, as Kipply tracks them.": "Seria zilnică, nivelul și ce ai revizuit, așa cum le urmărește Kipply.",
     "Cleaner tab": "Fila Curățare",
     "Four tools.": "Patru instrumente.",
     "One tab.": "O singură filă.",
@@ -226,12 +233,12 @@ RO_TEXT = {
     "Start with a scan of your library. Your photos stay on your device the whole time.": "Începe cu o scanare a galeriei. Pozele tale rămân tot timpul pe telefon.",
     "Requires iOS 18 or later. iPhone and iPad.": "Necesită iOS 18 sau o versiune ulterioară. iPhone și iPad.",
     "Guides": "Ghiduri",
-    "The Kipply phone cleaner Home tab on an iPhone: a day streak and level card, how much storage you can recover, Quick Actions for duplicates, videos, screenshots and similar photos, and a Memory of the Day.": "Fila Acasă din Kipply pe un iPhone: cardul cu seria zilnică și nivelul, cât spațiu poți recupera, Acțiuni rapide pentru duplicate, clipuri video, capturi de ecran și poze similare, și Amintirea zilei.",
+    "The Kipply phone cleaner Home tab on an iPhone: a day streak and level card, how much storage you can free up with links to duplicates, videos and screenshots, a Clean Now button, and a Memory of the Day.": "Fila Acasă din Kipply pe un iPhone: cardul cu seria zilnică și nivelul, cât spațiu poți elibera, cu legături spre duplicate, clipuri video și capturi de ecran, butonul Curăță acum și Amintirea zilei.",
     "The Swipe tab in Kipply: a photo card being dragged to the left with a Delete label, and Delete, Skip and Keep buttons below it.": "Fila Glisare din Kipply: o poză trasă spre stânga cu eticheta Șterge, și butoanele Șterge, Omite și Păstrează dedesubt.",
     "Smart Clean in Kipply showing groups of similar photos, with one photo in each group marked Best and the others selected for deletion.": "Curățarea inteligentă din Kipply cu grupuri de poze similare: o poză din fiecare grup e marcată Recomandat, iar celelalte sunt selectate pentru ștergere.",
     "The Deleted tab in Kipply with three items selected and Restore 3 and Delete 3 buttons at the bottom.": "Fila Șterse din Kipply cu trei elemente selectate și butoanele Restaurează 3 și Șterge 3 în partea de jos.",
     "Kipply's streak card: a 1 day streak, Level 2 with 160 XP, and a progress bar reading 40 XP to Level 3.": "Cardul cu seria din Kipply: o serie de 1 zi, nivelul 2 cu 160 XP și o bară de progres cu 40 XP până la nivelul 3.",
-    "Kipply's progress card: Library Organized at 40 percent with Keep going, and 0 MB saved so far.": "Cardul de progres din Kipply: biblioteca organizată în proporție de 40 la sută, cu mesajul Continuă!, și 0 MB economisiți până acum.",
+    "Kipply's Statistics: 35 photos reviewed, 30 deleted and 5 kept.": "Statisticile Kipply: 35 de poze revizuite, 30 șterse și 5 păstrate.",
 }
 
 

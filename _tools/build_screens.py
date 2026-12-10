@@ -15,11 +15,12 @@ Slots (documented names, referenced by index.html):
     swipe     the Swipe tab mid-gesture         -> img/screens/swipe-*.webp
     smart     Smart Clean, a similar-photos group -> img/screens/smart-*.webp
     deleted   the Deleted tab with a selection  -> img/screens/deleted-*.webp
-    discover  the Discover tab                  -> img/screens/discover-*.webp
+    cleaner   the Cleaner tab (Storage card + the four tools) -> img/screens/cleaner-*.webp
+    memories  Home scrolled to On This Date and the months    -> img/screens/memories-*.webp
     stats-streak, stats-progress
-              two crops of the Home capture (the streak and level card, the
-              library progress card), used by the Statistics section until an
-              English Statistics capture exists -> img/screens/stats-*-{720,1080}.webp
+              crops for the Statistics section: the streak and level card of
+              the Home capture, and the Reviewed / Deleted / Kept row of the
+              Statistics capture -> img/screens/stats-*-{720,1080}.webp
 
 Each phone slot is composited into the real iPhone frame (_tools/frames/Silver.png,
 1470x3000, screen aperture 1320x2868 at (75, 66), the same art and method as the
@@ -45,27 +46,31 @@ from scipy import ndimage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 OUT = os.path.join(SITE, "img", "screens")
-CAPTURES = os.path.expanduser("~/Developer/ASO/Kipply/3-pipeline/assets/ui-glass/iphone/en")
+# Kipply 1.34 (origin/main ce7eb5c), Debug build, iPhone 17 Pro Max iOS 26.4 simulator,
+# seeded ASO library, DEBUG capture launch arguments, English, light (2026-12-10).
+CAPTURES = os.path.expanduser("~/Developer/ASO/Kipply/3-pipeline/assets/site-1.34")
 
 # slot -> capture path. Edit these to swap a screen.
 SOURCES = {
-    "home": f"{CAPTURES}/01-home.png",
-    "swipe": f"{CAPTURES}/03-swipe.png",
-    "smart": f"{CAPTURES}/05-smart.png",
-    "deleted": f"{CAPTURES}/04-deleted.png",
-    "discover": f"{CAPTURES}/06-discover.png",
+    "home": f"{CAPTURES}/home.png",
+    "swipe": f"{CAPTURES}/swipe.png",
+    "smart": f"{CAPTURES}/smart-similar.png",
+    "deleted": f"{CAPTURES}/deleted.png",
+    "cleaner": f"{CAPTURES}/cleaner.png",
+    "memories": f"{CAPTURES}/memories.png",
+    "statistics": f"{CAPTURES}/statistics.png",
 }
+# crop sources only, no phone image
+SOURCE_ONLY = {"statistics"}
 
 # slot -> (source slot, crop box as fractions of the screen width and height)
 CROPS = {
-    "stats-streak": ("home", (0.030, 0.1280, 0.970, 0.2260)),
-    "stats-progress": ("home", (0.030, 0.4610, 0.970, 0.5360)),
+    "stats-streak": ("home", (0.035, 0.1500, 0.965, 0.2550)),
+    "stats-progress": ("statistics", (0.030, 0.4030, 0.970, 0.4850)),
 }
 
 # slot -> list of (kind, box in the capture's own pixels, payload)
-PATCHES = {
-    "home": [("emoji", (486, 162, 553, 229), "\U0001F44B")],
-}
+PATCHES = {}  # the iOS 26.4 simulator draws the greeting's emoji itself
 
 FRAME = {"file": os.path.join(HERE, "frames", "Silver.png"), "origin": (75, 66), "screen": (1320, 2868)}
 PHONE_WIDTHS = (360, 540, 720)
@@ -147,6 +152,8 @@ def main(slots):
     frame = Image.open(FRAME["file"]).convert("RGBA")
     mask = aperture_mask(frame, FRAME["origin"], FRAME["screen"])
     for slot in slots:
+        if slot in SOURCE_ONLY:
+            continue
         if slot in SOURCES:
             build_phone(slot, frame, mask)
         elif slot in CROPS:

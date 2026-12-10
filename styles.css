@@ -193,6 +193,7 @@ h1 em, h2 em {
 
 /* ---------- cards ---------- */
 .grid-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.grid-cards.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
 .card { padding: 26px 24px 24px; border-radius: 24px; }
 .card .tile { width: 48px; height: 48px; margin-bottom: 18px; }
 .card h3 { font-size: 19px; font-weight: 600; letter-spacing: -.01em; margin-bottom: 8px; }
@@ -360,6 +361,7 @@ h1 em, h2 em {
   .lede { font-size: 16.5px; }
   .hero-cta > .btn { flex: 1 1 100%; }
   .grid-cards { grid-template-columns: 1fr; }
+  .grid-cards.duo { grid-template-columns: 1fr; }
   .cta-card { padding: 40px 20px 44px; border-radius: 24px; }
   .legal-page { padding: 28px 20px 34px; }
   .legal-page .faq-list { margin-left: 0; margin-right: 0; }
