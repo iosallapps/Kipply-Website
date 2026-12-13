@@ -26,10 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261210a"
+ASSET_V = "20261213a"
 LASTMOD = "2026-12-10"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
+STORE_TRACK = "pt=127986706"
+STORE_LINK_RE = re.compile(r'href="https://apps\.apple\.com/app/(?:apple-store/)?id' + APP_ID + r'(?:\?([^"]*))?"')
 SCREENS = ["home", "swipe", "smart", "deleted", "cleaner"]
 # the one contact address already published on the site
 MAIL = re.search(r'mailto:([^"]+)"', (ROOT / "support.html").read_text()).group(1)
@@ -366,6 +368,33 @@ def switch_link(page, lang):
             f'aria-label="{label[1]}">{label[0]}</a>')
 
 
+def track_store_links(doc, page, lang):
+    """App Store Connect campaign links: <page>-<lang>-<placement>, rewritten on every build (idempotent).
+    Placements: nav (header Download), hero / cta (the two buttons on the home page, cta alone elsewhere),
+    foot (footer list), review (support page). Structured data and llms.txt keep the plain STORE."""
+    ctas = []
+
+    def one(m):
+        tag_start = doc.rfind("<", 0, m.start())
+        tag = doc[tag_start:m.start()]
+        extra = [q for q in re.split(r"&(?:amp;)?", m.group(1) or "") if q.startswith("action=")]
+        if "btn-solid" in tag:
+            place = "nav"
+        elif "btn-cta" in tag:
+            ctas.append(1)
+            place = "hero" if page == "home" and len(ctas) == 1 else "cta"
+        elif extra:
+            place = "review"
+        else:
+            place = "foot"
+        ct = f"{page}-{lang}-{place}" if page != "404" else f"404-{place}"
+        assert len(ct) <= 40 and re.fullmatch(r"[a-z0-9-]+", ct), ct
+        query = "&amp;".join(dict.fromkeys(extra[:1] + [STORE_TRACK, f"ct={ct}", "mt=8"]))
+        return f'href="https://apps.apple.com/app/apple-store/id{APP_ID}?{query}"'
+
+    return STORE_LINK_RE.sub(one, doc)
+
+
 def patch_en_body(doc, page):
     """Idempotent English body edits: switch link, toggle labels, footer link, keyword copy."""
     if 'class="lang-switch"' not in doc:
@@ -444,7 +473,7 @@ def build_page(page):
     m = re.search(r"<head>.*?</head>", en, re.S)
     en = en[:m.start()] + head_for(page, "en", en[m.end():]) + en[m.end():]
     en = re.sub(r'(<script src=")/?script\.js[^"]*"', rf'\1/script.js?v={ASSET_V}"', en)
-    src_path.write_text(en)
+    src_path.write_text(track_store_links(en, "home" if page == "index" else page, "en"))
 
     ro_guides = page == "index" and has_guide(next(iter(GUIDES)), "ro")
     if ro_guides:
@@ -476,6 +505,7 @@ def build_page(page):
     m = re.search(r"<head>.*?</head>", ro, re.S)
     ro = ro[:m.start()] + head_for(page, "ro", ro[m.end():]) + ro[m.end():]
     ro = ro.replace('<a class="skip-link" href="#main">Skip to content</a>', '<a class="skip-link" href="#main">Sari la conținut</a>')
+    ro = track_store_links(ro, "home" if page == "index" else page, "ro")
     (ROOT / "ro").mkdir(exist_ok=True)
     (ROOT / "ro" / ("index.html" if page == "index" else f"{page}.html")).write_text(ro)
     return missing
@@ -806,7 +836,8 @@ def build_guides_lang(lang):
         crumbs = [("Kipply", home), (u["crumb_guides"], guide_url(None, lang)), (g["h1"], url)]
         (out_dir / gslug(slug, lang)).mkdir(parents=True, exist_ok=True)
         (out_dir / gslug(slug, lang) / "index.html").write_text(
-            guide_page(g["title"], g["desc"], url, crumbs, article, graph, lang=lang, alternates=guide_alternates(slug)))
+            track_store_links(guide_page(g["title"], g["desc"], url, crumbs, article, graph, lang=lang, alternates=guide_alternates(slug)),
+                              "g-" + re.sub(r"-iphone$", "", slug), lang.lower()))
 
     gi = GUIDES_INDEX if lang == "en" else I18N[lang]["index"]
     url = guide_url(None, lang)
@@ -822,7 +853,7 @@ def build_guides_lang(lang):
     page = guide_page(gi["title"], gi["desc"], url, [("Kipply", home), (u["crumb_guides"], url)], article, graph,
                       og_type="website", lang=lang, alternates=guide_alternates(None))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(page)
+    (out_dir / "index.html").write_text(track_store_links(page, "guides", lang.lower()))
 
 
 def home_guides_section(lang="en"):
