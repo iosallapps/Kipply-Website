@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261213a"
+ASSET_V = "20261221a"
 LASTMOD = "2026-12-10"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"

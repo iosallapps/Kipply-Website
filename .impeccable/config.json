@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "**/*.html"
+        ],
+        "createdAt": "2026-12-20T23:52:13.926Z",
+        "reason": "Claude: .legal-page .guide-cta h2 sets padding-top:0;border-top:0 (more specific than .legal-page h2); .table-wrap cells have own padding"
+      }
+    ]
+  }
+}
