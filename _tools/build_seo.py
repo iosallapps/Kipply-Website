@@ -26,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261221a"
+ASSET_V = "20261222a"
 LASTMOD = "2026-12-10"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
@@ -274,8 +274,6 @@ def head_for(page, lang, body_html):
     pre = []
     if page == "index":
         pre.append('<link rel="preload" as="image" href="/img/screens/home-720.webp" imagesrcset="/img/screens/home-360.webp 360w, /img/screens/home-540.webp 540w, /img/screens/home-720.webp 720w" imagesizes="(min-width: 900px) 340px, 70vw" fetchpriority="high">')
-    pre.append('<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>')
-    pre.append('<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>')
 
     org = {"@type": "Organization", "@id": "https://vistoapps.com/#org", "name": "Visto Apps", "url": "https://vistoapps.com",
            "email": MAIL, "founder": {"@type": "Person", "name": "Darius Cirjan"}}
@@ -739,8 +737,7 @@ def check_meta(title, desc, lang):
 def guide_page(title, desc, url, crumbs, article_html, graph, current=True, og_type="article", lang="en", alternates=None):
     header, footer = site_chrome(current, lang)
     check_meta(title, desc, lang)
-    pre = ['<link rel="preload" href="/assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>',
-           '<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>']
+    pre = []
     crumb_items = [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]
     graph = graph + [{"@type": "BreadcrumbList", "itemListElement": crumb_items}, ORG]
     head = render_head(title, desc, desc, url, alternates or [(lang, url), ("x-default", url)], lang,
