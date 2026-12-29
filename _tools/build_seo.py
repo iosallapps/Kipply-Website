@@ -18,6 +18,7 @@ Re-run after every edit of an English page or a guide fragment.
 """
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -26,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FRAG = Path(sys.argv[1]).expanduser() if len(sys.argv) > 1 else None
 BASE = "https://kipplyapp.com"
-ASSET_V = "20261222a"
+ASSET_V = "20261229b"
 LASTMOD = "2026-12-10"
 APP_ID = "6756061280"
 STORE = f"https://apps.apple.com/app/id{APP_ID}"
@@ -95,7 +96,6 @@ RO_TEXT = {
     "Privacy": "Confidențialitate",
     "FAQ": "Întrebări",
     "Support": "Asistență",
-    "Download": "Descarcă",
     "Download on the App Store": "Descarcă din App Store",
     "See how it works": "Vezi cum funcționează",
     "Photos stay on your device": "Pozele rămân pe telefon",
@@ -366,30 +366,33 @@ def switch_link(page, lang):
             f'aria-label="{label[1]}">{label[0]}</a>')
 
 
-def track_store_links(doc, page, lang):
-    """App Store Connect campaign links: <page>-<lang>-<placement>, rewritten on every build (idempotent).
-    Placements: nav (header Download), hero / cta (the two buttons on the home page, cta alone elsewhere),
-    foot (footer list), review (support page). Structured data and llms.txt keep the plain STORE."""
-    ctas = []
+# Apple's official badge: width at 40px tall (img/badges/app-store-black-<lang>.svg)
+BADGE_WIDTHS = {"fr": 126.51, "ja": 108.85, "ko": 129.7, "tr": 151.29}
+BADGE_RE = re.compile(r'<img src="/img/badges/app-store-black-[\w-]+\.svg" width="\d+" height="(\d+)" alt="[^"]*">')
+
+
+def badge_img(lang, height):
+    width = math.ceil(BADGE_WIDTHS.get(lang, 119.66) * height / 40)
+    return f'<img src="/img/badges/app-store-black-{lang}.svg" width="{width}" height="{height}" alt="{esc(ui(lang)["download"])}">'
+
+
+def store_badge(href, lang, height=52):
+    return f'<a class="store-badge" href="{href}">{badge_img(lang, height)}</a>'
+
+
+def track_store_links(doc, page):
+    """App Store Connect campaign links, one campaign per page type (rewritten on every build), and the
+    badge of the page's language. Structured data and llms.txt keep the plain STORE."""
+    ct = {"home": "web-home", "404": "web-home", "support": "web-support",
+          "privacy": "web-legal", "terms": "web-legal"}.get(page, "web-guide")
 
     def one(m):
-        tag_start = doc.rfind("<", 0, m.start())
-        tag = doc[tag_start:m.start()]
         extra = [q for q in re.split(r"&(?:amp;)?", m.group(1) or "") if q.startswith("action=")]
-        if "btn-solid" in tag:
-            place = "nav"
-        elif "btn-cta" in tag:
-            ctas.append(1)
-            place = "hero" if page == "home" and len(ctas) == 1 else "cta"
-        elif extra:
-            place = "review"
-        else:
-            place = "foot"
-        ct = f"{page}-{lang}-{place}" if page != "404" else f"404-{place}"
-        assert len(ct) <= 40 and re.fullmatch(r"[a-z0-9-]+", ct), ct
         query = "&amp;".join(dict.fromkeys(extra[:1] + [STORE_TRACK, f"ct={ct}", "mt=8"]))
         return f'href="https://apps.apple.com/app/apple-store/id{APP_ID}?{query}"'
 
+    lang = re.search(r'<html lang="([^"]+)"', doc).group(1)
+    doc = BADGE_RE.sub(lambda m: badge_img(lang, int(m.group(1))), doc)
     return STORE_LINK_RE.sub(one, doc)
 
 
@@ -471,7 +474,7 @@ def build_page(page):
     m = re.search(r"<head>.*?</head>", en, re.S)
     en = en[:m.start()] + head_for(page, "en", en[m.end():]) + en[m.end():]
     en = re.sub(r'(<script src=")/?script\.js[^"]*"', rf'\1/script.js?v={ASSET_V}"', en)
-    src_path.write_text(track_store_links(en, "home" if page == "index" else page, "en"))
+    src_path.write_text(track_store_links(en, "home" if page == "index" else page))
 
     ro_guides = page == "index" and has_guide(next(iter(GUIDES)), "ro")
     if ro_guides:
@@ -503,7 +506,7 @@ def build_page(page):
     m = re.search(r"<head>.*?</head>", ro, re.S)
     ro = ro[:m.start()] + head_for(page, "ro", ro[m.end():]) + ro[m.end():]
     ro = ro.replace('<a class="skip-link" href="#main">Skip to content</a>', '<a class="skip-link" href="#main">Sari la conținut</a>')
-    ro = track_store_links(ro, "home" if page == "index" else page, "ro")
+    ro = track_store_links(ro, "home" if page == "index" else page)
     (ROOT / "ro").mkdir(exist_ok=True)
     (ROOT / "ro" / ("index.html" if page == "index" else f"{page}.html")).write_text(ro)
     return missing
@@ -563,8 +566,6 @@ GUIDES = {
     },
 }
 ORG = {"@type": "Organization", "@id": "https://vistoapps.com/#org", "name": "Visto Apps", "url": "https://vistoapps.com"}
-STORE_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.09997 22C7.78997 22.05 6.79997 20.68 5.95997 19.47C4.24997 17 2.93997 12.45 4.69997 9.39C5.56997 7.87 7.12997 6.91 8.81997 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.09 16.67C20.06 16.74 19.67 18.11 18.71 19.5ZM13 3.5C13.73 2.67 14.94 2.04 15.94 2C16.07 3.17 15.6 4.35 14.9 5.19C14.21 6.04 13.07 6.7 11.95 6.61C11.8 5.46 12.36 4.26 13 3.5Z"/></svg>'
-ARROW = '<span class="btn-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>'
 
 
 # ---------- guide translations ----------
@@ -796,11 +797,7 @@ def build_guides_lang(lang):
             <section class="cta-card guide-cta" aria-labelledby="cta-title">
                 <h2 id="cta-title">{u["cta_h2"]}</h2>
                 <p class="lede">{esc(u["cta_lede"])}</p>
-                <a class="btn btn-cta" href="{STORE}">
-                    {STORE_ICON}
-                    {esc(u["download"])}
-                    {ARROW}
-                </a>
+                {store_badge(STORE, lang)}
             </section>"""
     for i, slug in enumerate(slugs):
         g = gmeta(slug, lang)
@@ -834,7 +831,7 @@ def build_guides_lang(lang):
         (out_dir / gslug(slug, lang)).mkdir(parents=True, exist_ok=True)
         (out_dir / gslug(slug, lang) / "index.html").write_text(
             track_store_links(guide_page(g["title"], g["desc"], url, crumbs, article, graph, lang=lang, alternates=guide_alternates(slug)),
-                              "g-" + re.sub(r"-iphone$", "", slug), lang.lower()))
+                              "guide"))
 
     gi = GUIDES_INDEX if lang == "en" else I18N[lang]["index"]
     url = guide_url(None, lang)
@@ -850,7 +847,7 @@ def build_guides_lang(lang):
     page = guide_page(gi["title"], gi["desc"], url, [("Kipply", home), (u["crumb_guides"], url)], article, graph,
                       og_type="website", lang=lang, alternates=guide_alternates(None))
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "index.html").write_text(track_store_links(page, "guides", lang.lower()))
+    (out_dir / "index.html").write_text(track_store_links(page, "guides"))
 
 
 def home_guides_section(lang="en"):

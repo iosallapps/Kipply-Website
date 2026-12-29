@@ -116,16 +116,11 @@ h1 em, h2 em {
 /* ---------- buttons ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 16.5px; transition: transform .2s var(--ease), box-shadow .2s, background .2s; }
 .btn svg { width: 20px; height: 20px; flex: none; }
-.btn-cta, .btn-solid {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--c1) 55%, white), var(--c1)); color: var(--on-c1);
-  box-shadow: 0 0 0 1px rgba(255,255,255,.5) inset, 0 10px 28px rgba(0,0,0,.35);
-}
-.btn-cta:hover, .btn-solid:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px rgba(255,255,255,.7) inset, 0 14px 36px rgba(0,0,0,.42); }
-.btn-solid { padding: 10px 20px; font-size: 14.5px; }
+.store-badge { display: inline-flex; flex: none; border-radius: 8px; transition: transform .2s var(--ease); }
+.store-badge:hover { transform: translateY(-1px); }
+.store-badge img { display: block; max-width: none; }
 .btn-chip { background: rgba(255,255,255,.07); border: 1px solid var(--glass-line-2); color: var(--text); }
 .btn-chip:hover { background: rgba(255,255,255,.12); transform: translateY(-1px); }
-.btn-arrow { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(4, 18, 43, .16); }
-.btn-arrow svg { width: 14px; height: 14px; }
 
 /* ---------- icon tiles ---------- */
 .tile {
@@ -263,7 +258,6 @@ h1 em, h2 em {
 .legal-page .guide-cta { margin: 44px 0 8px; padding: 36px 28px; }
 .legal-page .guide-cta h2 { margin: 0 0 12px; padding-top: 0; border-top: 0; font-size: clamp(30px, 3.4vw, 40px); }
 .legal-page .guide-cta .lede { margin: 0 auto 24px; }
-.legal-page .guide-cta a.btn { color: var(--on-c1); text-decoration: none; }
 .legal-page .faq-list { margin: 8px 0 0; }
 /* inside the document card the FAQ rows and guide links are plain rows, not cards */
 .legal-page .faq, .legal-page .guide-card { background: none; box-shadow: none; border: 0; border-radius: 0; border-bottom: 1px solid var(--glass-line); }
@@ -371,3 +365,8 @@ h1 em, h2 em {
 body::before { transform-origin: 50% 100%; scale: 1 calc(1 + var(--osy, 0) / 1500); }
 body::after { transform-origin: 50% 100%; scale: 1 calc(1 + var(--osy, 0) / 900); }
 /* overscroll:end */
+
+/* The header badge keeps its 40px on the narrowest phones; the wordmark makes room for it. */
+@media (max-width: 389px) {
+  .site-header .brand { font-size: 0; gap: 0; }
+}
