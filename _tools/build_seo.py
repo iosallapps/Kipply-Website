@@ -802,6 +802,8 @@ def build_guides_lang(lang):
     for i, slug in enumerate(slugs):
         g = gmeta(slug, lang)
         url = guide_url(slug, lang)
+        modified = g.get("modified", GUIDES_LASTMOD)
+        updated = '{u} <time datetime="{d}">{h}</time>'.format(u=esc(u["updated"]), d=modified, h=esc(g.get("date_text", u["date"])))
         body = localize_links((src_dir / f"{slug}.html").read_text().strip(), lang)
         others = slugs[i + 1:] + slugs[:i]
         more = f"""
@@ -816,7 +818,7 @@ def build_guides_lang(lang):
 {cta}
 {more}"""
         graph = [{"@type": "Article", "@id": url + "#article", "headline": g["h1"], "description": g["desc"], "inLanguage": lang,
-                  "datePublished": GUIDES_LASTMOD, "dateModified": GUIDES_LASTMOD, "mainEntityOfPage": url,
+                  "datePublished": GUIDES_LASTMOD, "dateModified": modified, "mainEntityOfPage": url,
                   "image": BASE + "/og-image.png",
                   "author": {"@id": "https://vistoapps.com/#org"}, "publisher": {"@id": "https://vistoapps.com/#org"},
                   "about": {"@type": "MobileApplication", "@id": BASE + "/#app", "name": "Kipply", "url": BASE + "/",
@@ -883,7 +885,8 @@ def write_sitemap():
     for slug in [None] + list(GUIDES):
         alts = guide_alternates(slug)
         for lang, url in alts[:-1]:
-            rows += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{GUIDES_LASTMOD}</lastmod>"]
+            lastmod = gmeta(slug, lang).get("modified", GUIDES_LASTMOD) if slug else GUIDES_LASTMOD
+            rows += ["  <url>", f"    <loc>{url}</loc>", f"    <lastmod>{lastmod}</lastmod>"]
             rows += [f'    <xhtml:link rel="alternate" hreflang="{h}" href="{u}"/>' for h, u in alts]
             rows.append("  </url>")
     rows.append("</urlset>")

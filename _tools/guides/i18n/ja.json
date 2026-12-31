@@ -77,9 +77,11 @@
   },
   "hide-photos-iphone": {
    "slug": "hide-photos-iphone",
-   "title": "iPhoneの写真を隠す方法（非表示と保管庫）",
+   "modified": "2026-12-31",
+   "date_text": "2026年12月31日",
+   "title": "iPhoneで写真を非表示にする方法（パスワード・保管庫）",
    "desc": "iPhoneの写真を「非表示」アルバムとFace IDで隠して写真をロックする方法、守れないもの、独自のPINを持つ別の保管庫が向いている場面を解説します。",
-   "h1": "iPhoneの写真を隠す方法",
+   "h1": "iPhoneで写真を非表示にする方法",
    "card": "「非表示」アルバムのロックのしくみと、独自のPINを持つ保管庫のほうが向いている場面。"
   },
   "live-photo-to-still": {

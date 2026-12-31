@@ -56,9 +56,11 @@
   },
   "free-up-space-iphone": {
    "slug": "iphone-speicher-freigeben",
-   "title": "iPhone-Speicher freigeben (auch für ein Update)",
-   "desc": "Speicherplatz freigeben auf dem iPhone: erst Fotos und Videos, dann Nachrichten, Apps und Downloads, dazu Tipps für den Fall, dass ein Update nicht passt.",
-   "h1": "iPhone-Speicher freigeben",
+   "modified": "2026-12-31",
+   "date_text": "31. Dezember 2026",
+   "title": "iPhone-Speicher freigeben für ein Update: so geht es",
+   "desc": "iPhone-Speicher für ein iOS-Update freigeben und dauerhaft Platz schaffen: erst Fotos und Videos, dann Nachrichten, Apps und Downloads.",
+   "h1": "iPhone-Speicher freigeben, auch für ein Update",
    "card": "Eine praktische Reihenfolge, dazu was du tust, wenn ein iOS-Update mehr Platz braucht."
   },
   "compress-video-iphone": {
